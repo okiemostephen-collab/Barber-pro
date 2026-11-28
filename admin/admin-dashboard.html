@@ -55,13 +55,13 @@
 <div class="bp-panel-head"><div><p class="bp-kicker">ALERT PREFERENCES</p><h2>Notification Settings</h2></div><span class="bp-status" id="notificationStatus">Loading preferences…</span></div>
 <div class="bp-notification-settings">
 <label><span><strong>New booking email to barber</strong><small>Send an email when a customer books.</small></span><input type="checkbox" id="prefBookingEmail" checked></label>
-<label><span><strong>New booking browser alert</strong><small>Show a phone/computer alert while this dashboard is open.</small></span><input type="checkbox" id="prefBookingPush" checked></label>
+<label><span><strong>New booking phone push</strong><small>Send a phone notification when a booking arrives, including when the dashboard is closed.</small></span><input type="checkbox" id="prefBookingPush" checked></label>
 <label><span><strong>Customer confirmation email</strong><small>Email customers when you confirm their appointment.</small></span><input type="checkbox" id="prefCustomerConfirm" checked></label>
 <label><span><strong>Customer cancellation email</strong><small>Email customers when you cancel their appointment.</small></span><input type="checkbox" id="prefCustomerCancel" checked></label>
 <label><span><strong>Admin status update email</strong><small>Email you when appointment status changes.</small></span><input type="checkbox" id="prefAdminStatus" checked></label>
 </div>
-<div class="bp-notification-actions"><button type="button" id="enableBrowserAlerts" class="bp-logout">Enable browser notifications</button><button type="button" id="saveNotificationPrefs" class="bp-outline-btn">Save notification settings</button></div>
-<p class="bp-muted" id="pushHelp">Browser alerts require permission on this device. For alerts when the dashboard is closed, a push service worker and push-provider credentials are also required.</p>
+<div class="bp-notification-actions"><button type="button" id="enableBrowserAlerts" class="bp-logout">Enable phone push notifications</button><button type="button" id="saveNotificationPrefs" class="bp-outline-btn">Save notification settings</button></div>
+<p class="bp-muted" id="pushHelp">Allow notifications on this phone, then register this device for secure background push. VAPID keys must first be added to Supabase Secrets.</p>
 </section>
 <section class="bp-panel bp-history" id="notifications"><div class="bp-panel-head"><div><p class="bp-kicker">NOTIFICATION ARCHIVE</p><h2>Notification History</h2></div></div><div id="notificationHistory" class="bp-alert-list"><p class="bp-empty">Loading notification history…</p></div></section>
 </main>
