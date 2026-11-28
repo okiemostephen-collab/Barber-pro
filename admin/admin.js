@@ -14,6 +14,32 @@
  function ping(){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.24);o.start();o.stop(c.currentTime+.24);o.onended=()=>c.close();}catch(_){}}
  $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent="Sound: "+(soundOn?"On":"Off");});
  let appointments=[],expenses=[],customers=[],services=[],notifications=[];
+ async function loadNotificationPreferences(){
+  const {data,error}=await db.from("notification_preferences").select("*").eq("admin_user_id",ADMIN).maybeSingle();
+  if(error){$("notificationStatus").textContent="Settings unavailable";toast("Notification settings could not load: "+error.message);return;}
+  const p=data||{new_booking_email:true,new_booking_push:true,customer_confirmation_email:true,customer_cancellation_email:true,admin_status_email:true};
+  $("prefBookingEmail").checked=p.new_booking_email;$("prefBookingPush").checked=p.new_booking_push;
+  $("prefCustomerConfirm").checked=p.customer_confirmation_email;$("prefCustomerCancel").checked=p.customer_cancellation_email;$("prefAdminStatus").checked=p.admin_status_email;
+  $("notificationStatus").textContent="Preferences loaded";
+ }
+ $("saveNotificationPrefs").addEventListener("click",async()=>{
+  const payload={admin_user_id:ADMIN,new_booking_email:$("prefBookingEmail").checked,new_booking_push:$("prefBookingPush").checked,customer_confirmation_email:$("prefCustomerConfirm").checked,customer_cancellation_email:$("prefCustomerCancel").checked,admin_status_email:$("prefAdminStatus").checked,updated_at:new Date().toISOString()};
+  const {error}=await db.from("notification_preferences").upsert(payload,{onConflict:"admin_user_id"});
+  if(error){$("notificationStatus").textContent="Save failed";toast("Could not save settings: "+error.message);return;}
+  $("notificationStatus").textContent="Saved";toast("Notification preferences saved.");
+ });
+ $("enableBrowserAlerts").addEventListener("click",async()=>{
+  if(!("Notification" in window)){$("pushHelp").textContent="This browser does not support notifications.";return;}
+  const permission=await Notification.requestPermission();
+  $("pushHelp").textContent=permission==="granted"?"Browser notifications are permitted on this device while the dashboard is open. Background push still needs push-service setup.": "Browser notification permission was not granted. You can enable it in your browser's site settings.";
+  toast(permission==="granted"?"Browser alerts enabled for this open dashboard.":"Browser alert permission not enabled.");
+ });
+ function browserAlert(title,body){
+  if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
+   try{new Notification(title,{body,icon:"../favicon.ico",tag:"barberpro-booking"});}catch(_){}
+  }
+ }
+
  function renderNotifications(){
   const unread=notifications.filter(n=>!n.read_at).length;$("unreadCount").textContent=unread;
   const markup=notifications.slice(0,8).map(n=>'<article class="bp-alert '+(!n.read_at?"unread":"")+'"><span class="bp-alert-dot"></span><div><h3>'+safe(n.title)+'</h3><p>'+safe(n.message)+'</p></div><time>'+new Date(n.created_at).toLocaleString("en-NG",{dateStyle:"short",timeStyle:"short"})+'</time></article>').join("")||'<p class="bp-empty">No alerts yet. New bookings will appear here.</p>';
@@ -23,7 +49,7 @@
   const {data,error}=await db.from("admin_notifications").select("id,kind,title,message,created_at,read_at").order("created_at",{ascending:false}).limit(40);
   if(error){$("liveAlerts").innerHTML='<p class="bp-empty">Alerts are unavailable: '+safe(error.message)+'</p>';return;}
   const next=data||[];
-  if(!firstLoad){const fresh=next.filter(n=>!lastSeen.has(n.id));if(fresh.length){toast(fresh[0].title+" — "+fresh[0].message);ping();}}
+  if(!firstLoad){const fresh=next.filter(n=>!lastSeen.has(n.id));if(fresh.length){toast(fresh[0].title+" — "+fresh[0].message);ping();browserAlert(fresh[0].title,fresh[0].message);}}
   lastSeen=new Set(next.map(n=>n.id));notifications=next;renderNotifications();firstLoad=false;
  }
  $("markAllRead").addEventListener("click",async()=>{const ids=notifications.filter(n=>!n.read_at).map(n=>n.id);if(!ids.length)return;const {error}=await db.from("admin_notifications").update({read_at:new Date().toISOString()}).in("id",ids);if(error){toast("Could not update alerts.");return;}await loadNotifications();});
@@ -76,9 +102,9 @@
   }catch(err){wait.textContent=err?.message||"AI assistant is not configured yet. Add the OPENAI_API_KEY secret in Supabase to activate it.";}
   $("aiSend").disabled=false;$("aiSend").textContent="Ask AI";messages.scrollTop=messages.scrollHeight;
  });
- $("refresh").addEventListener("click",async()=>{await load();await loadNotifications();});
+ $("refresh").addEventListener("click",async()=>{await load();await loadNotifications();await loadNotificationPreferences();});
  await load();await loadNotifications();
- db.channel("barberpro-admin-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async payload=>{if(payload.new){notifications=[payload.new,...notifications.filter(n=>n.id!==payload.new.id)];renderNotifications();toast(payload.new.title+" — "+payload.new.message);ping();}}).subscribe();
+ db.channel("barberpro-admin-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async payload=>{if(payload.new){notifications=[payload.new,...notifications.filter(n=>n.id!==payload.new.id)];renderNotifications();toast(payload.new.title+" — "+payload.new.message);ping();browserAlert(payload.new.title,payload.new.message);}}).subscribe();
  db.channel("barberpro-bookings-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"appointments"},()=>load()).on("postgres_changes",{event:"UPDATE",schema:"public",table:"appointments"},()=>load()).subscribe();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadNotifications();load();}});
  setInterval(()=>{if(!document.hidden){loadNotifications();load();}},60000);
