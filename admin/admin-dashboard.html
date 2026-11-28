@@ -1,1 +1,49 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BarberPro Admin</title><link rel="stylesheet" href="../css/styles.css?v=20261120-responsive1"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js?v=20261121a" defer></script><script src="../js/navigation.js" defer></script></head><body><header class="main-header"><a class="brand" href="../index.html">BARBERPRO ADMIN</a><nav><a href="../gallery.html">Haircuts</a><a href="../loyalty.html">Loyalty</a><a href="../haircare.html">Hair Guide</a><a href="../products.html">Products</a></nav><button class="gold-button" id="logout">Log out</button></header><main class="page-container"><section class="page-heading"><p class="eyebrow">BUSINESS MANAGEMENT</p><h1>Barber dashboard</h1><p id="status">Checking administrator access…</p></section><div class="admin-hero-photo" role="img" aria-label="BarberPro barber style collection"></div><div class="stats-grid"><div class="stat-card"><span>Bookings</span><strong id="total">0</strong></div><div class="stat-card"><span>Completed sales</span><strong id="sales">₦0</strong></div><div class="stat-card"><span>Expenses</span><strong id="expenses">₦0</strong></div><div class="stat-card"><span>Net earnings</span><strong id="net">₦0</strong></div></div><section class="panel dashboard-panel"><h2>Appointments</h2><div class="table-scroll"><table><thead><tr><th>Customer</th><th>Phone</th><th>Service</th><th>Date</th><th>Time</th><th>Original</th><th>Discount</th><th>Final price</th><th>Status</th><th>Update</th></tr></thead><tbody id="rows"></tbody></table></div></section><section class="panel dashboard-panel"><h2>Manage service prices</h2><p>Update the live prices customers see when booking. Changes save to Supabase.</p><div id="serviceManager" class="product-grid">Loading services…</div></section><section class="panel dashboard-panel"><h2>Record expense</h2><form id="expenseForm" class="stack-form"><label>Description<input id="description" required></label><label>Amount (₦)<input id="amount" type="number" min="1" required></label><button class="gold-button">Save expense</button></form><div id="expenseRows"></div></section><section class="panel dashboard-panel"><h2>Customers</h2><div id="customers"></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f2b">
+<title>BarberPro AI Command Centre</title>
+<link rel="stylesheet" href="../css/styles.css?v=20261128-ai1">
+<link rel="stylesheet" href="command-centre.css?v=20261128-ai1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js?v=20261128-ai1" defer></script>
+</head>
+<body class="bp-command">
+<header class="bp-top">
+<a class="bp-brand" href="../index.html"><span class="bp-mark">B</span><span>BARBER<span>PRO</span><small>AI COMMAND CENTRE</small></span></a>
+<div class="bp-top-actions"><span class="bp-live"><i></i> LIVE SYSTEM</span><button id="soundToggle" class="bp-quiet" type="button">Sound: On</button><button id="logout" class="bp-logout" type="button">Log out</button></div>
+</header>
+<main class="bp-shell">
+<section class="bp-welcome"><div><p class="bp-kicker">BUSINESS INTELLIGENCE · ADMIN WORKSPACE</p><h1>Good day, <span>BarberPro.</span></h1><p>Your bookings, alerts and business performance in one intelligent workspace.</p></div><div class="bp-date" id="todayLabel">Loading date…</div></section>
+<div class="bp-status" id="status" role="status">Verifying administrator access…</div>
+<section class="bp-stats" aria-label="Business overview">
+<article><span>ALL BOOKINGS</span><strong id="total">—</strong><small id="bookingHint">Appointments recorded</small></article>
+<article><span>TODAY'S BOOKINGS</span><strong id="todayBookings">—</strong><small>Scheduled for today</small></article>
+<article><span>COMPLETED SALES</span><strong id="sales">₦—</strong><small>Completed appointments</small></article>
+<article><span>NET EARNINGS</span><strong id="net">₦—</strong><small>Sales less recorded expenses</small></article>
+</section>
+<section class="bp-main-grid">
+<div class="bp-panel bp-alert-panel">
+<div class="bp-panel-head"><div><p class="bp-kicker">REAL-TIME ACTIVITY</p><h2>Live Alerts <span id="unreadCount">0</span></h2></div><button id="markAllRead" class="bp-text-btn" type="button">Mark all read</button></div>
+<div id="liveAlerts" class="bp-alert-list"><p class="bp-empty">Loading recent activity…</p></div>
+</div>
+<aside class="bp-panel bp-assistant">
+<p class="bp-kicker">BARBERPRO INTELLIGENCE</p><h2>Smart Insights</h2><p class="bp-muted">Helpful signals calculated from your live booking records.</p>
+<div id="insights" class="bp-insights"><p class="bp-empty">Analysing your business…</p></div>
+<div class="bp-ai-note"><strong>AI Assistant</strong><p id="aiStatus">The dashboard intelligence panel is ready. Generative AI responses will activate when a secure AI provider key is configured.</p></div>
+</aside>
+</section>
+<section class="bp-panel bp-bookings">
+<div class="bp-panel-head"><div><p class="bp-kicker">APPOINTMENT MANAGEMENT</p><h2>Recent Bookings</h2></div><button id="refresh" class="bp-outline-btn" type="button">Refresh data</button></div>
+<div class="bp-table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Service</th><th>Date</th><th>Time</th><th>Amount</th><th>Status</th><th>Update</th></tr></thead><tbody id="rows"><tr><td colspan="8">Loading bookings…</td></tr></tbody></table></div>
+</section>
+<section class="bp-lower-grid">
+<div class="bp-panel"><div class="bp-panel-head"><div><p class="bp-kicker">CUSTOMER BASE</p><h2>Recent Customers</h2></div></div><div id="customers" class="bp-simple-list"><p class="bp-empty">Loading customers…</p></div></div>
+<div class="bp-panel"><div class="bp-panel-head"><div><p class="bp-kicker">COST CONTROL</p><h2>Expenses</h2></div></div><form id="expenseForm" class="bp-expense-form"><label>Description<input id="description" required maxlength="120" placeholder="e.g. Shop cleaning"></label><label>Amount (₦)<input id="amount" type="number" min="1" step="1" required placeholder="2500"></label><button type="submit">Save expense</button></form><div id="expenseRows" class="bp-simple-list"></div></div>
+</section>
+<section class="bp-panel"><div class="bp-panel-head"><div><p class="bp-kicker">SERVICE MANAGEMENT</p><h2>Manage Service Prices</h2></div></div><div id="serviceManager" class="bp-service-grid">Loading services…</div></section>
+<section class="bp-panel bp-history"><div class="bp-panel-head"><div><p class="bp-kicker">NOTIFICATION ARCHIVE</p><h2>Notification History</h2></div></div><div id="notificationHistory" class="bp-alert-list"><p class="bp-empty">Loading notification history…</p></div></section>
+</main>
+<div id="toast" class="bp-toast" role="status" aria-live="polite"></div>
+</body></html>
