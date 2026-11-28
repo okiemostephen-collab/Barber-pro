@@ -36,11 +36,40 @@
   if(error){$("notificationStatus").textContent="Save failed";toast("Could not save settings: "+error.message);return;}
   $("notificationStatus").textContent="Saved";toast("Notification preferences saved.");
  });
- $("enableBrowserAlerts").addEventListener("click",async()=>{
-  if(!("Notification" in window)){$("pushHelp").textContent="This browser does not support notifications.";return;}
+ function decodeVapidKey(value){
+  const padding="=".repeat((4-value.length%4)%4);
+  const base64=(value+padding).replace(/-/g,"+").replace(/_/g,"/");
+  const raw=atob(base64),output=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);
+  return output;
+ }
+ async function enableBackgroundPush(){
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+   $("pushHelp").textContent="This browser does not support background push notifications. In-dashboard alerts remain available.";
+   return;
+  }
   const permission=await Notification.requestPermission();
-  $("pushHelp").textContent=permission==="granted"?"Browser notifications are permitted on this device while the dashboard is open. Background push still needs push-service setup.": "Browser notification permission was not granted. You can enable it in your browser's site settings.";
-  toast(permission==="granted"?"Browser alerts enabled for this open dashboard.":"Browser alert permission not enabled.");
+  if(permission!=="granted"){
+   $("pushHelp").textContent="Notification permission was not granted. Enable it in your browser's site settings and try again.";
+   return;
+  }
+  $("pushHelp").textContent="Connecting this device to BarberPro notifications…";
+  const registration=await navigator.serviceWorker.register("../sw.js",{scope:"../"});
+  await navigator.serviceWorker.ready;
+  const {data:config,error:configError}=await db.functions.invoke("barberpro-push",{body:{action:"public_key"}});
+  if(configError||!config?.public_key)throw new Error("Push keys are not configured in Supabase yet.");
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription){
+   subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decodeVapidKey(config.public_key)});
+  }
+  const {error:saveError}=await db.functions.invoke("barberpro-push",{body:{action:"subscribe",subscription:subscription.toJSON()}});
+  if(saveError)throw saveError;
+  $("pushHelp").textContent="This device is subscribed. Background delivery will activate after the secure push sender is configured in Supabase.";
+  toast("This device is registered for BarberPro push notifications.");
+ }
+ $("enableBrowserAlerts").addEventListener("click",async()=>{
+  try{await enableBackgroundPush();}
+  catch(error){console.error("Push setup:",error);$("pushHelp").textContent=error?.message||"Could not connect this device. Please try again.";toast("Push setup is not complete yet.");}
  });
  function browserAlert(title,body){
   if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
