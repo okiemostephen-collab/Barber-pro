@@ -31,7 +31,12 @@
 <aside class="bp-panel bp-assistant">
 <p class="bp-kicker">BARBERPRO INTELLIGENCE</p><h2>Smart Insights</h2><p class="bp-muted">Helpful signals calculated from your live booking records.</p>
 <div id="insights" class="bp-insights"><p class="bp-empty">Analysing your business…</p></div>
-<div class="bp-ai-note"><strong>AI Assistant</strong><p id="aiStatus">The dashboard intelligence panel is ready. Generative AI responses will activate when a secure AI provider key is configured.</p></div>
+<div class="bp-ai-chat" id="aiChat">
+ <div class="bp-ai-chat-head"><div><strong>Ask BarberPro AI</strong><small>Business questions · Private admin assistant</small></div><span>AI</span></div>
+ <div id="aiMessages" class="bp-ai-messages" aria-live="polite"><div class="bp-ai-message bp-ai-reply">Hello! Ask me about bookings, revenue, expenses or service trends.</div></div>
+ <form id="aiForm" class="bp-ai-form"><input id="aiQuestion" maxlength="600" autocomplete="off" placeholder="e.g. Summarise this week's bookings" required><button id="aiSend" type="submit">Ask AI</button></form>
+ <p class="bp-ai-footnote">Business totals and booking trends are sent securely to the AI service. Customer names and phone numbers are not included.</p>
+</div>\n<div class="bp-ai-note"><strong>AI Assistant</strong><p id="aiStatus">The dashboard intelligence panel is ready. Generative AI responses will activate when a secure AI provider key is configured.</p></div>
 </aside>
 </section>
 <section class="bp-panel bp-bookings">
