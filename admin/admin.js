@@ -1,42 +1,71 @@
-/* BarberPro administrator dashboard */
+/* BarberPro AI Command Centre — secure admin workspace */
 (async()=>{
- const db=window.supabase.createClient("https://plokfuphzuyqtlbkjchp.supabase.co","sb_publishable_0uV82cRokH-vR61SZWBE1g_ykq8iBCH");
- const ADMIN="00969825-e0d5-4a9b-9b83-81ec1bce6063";
- const $=id=>document.getElementById(id);
- const money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
+ const URL="https://plokfuphzuyqtlbkjchp.supabase.co",KEY="sb_publishable_0uV82cRokH-vR61SZWBE1g_ykq8iBCH",ADMIN="00969825-e0d5-4a9b-9b83-81ec1bce6063";
+ const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const {data:sessionData,error:sessionError}=await db.auth.getSession();
- if(sessionError||!sessionData.session||sessionData.session.user.id!==ADMIN){location.replace("../index.html");return;}
- $("status").textContent="Administrator access verified.";
+ const today=new Date(),todayISO=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+ $("todayLabel").textContent=today.toLocaleDateString("en-NG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const {data:{session},error:sessionError}=await db.auth.getSession();
+ if(sessionError||!session||session.user.id!==ADMIN){location.replace("../index.html");return;}
+ $("status").textContent="Administrator access verified · Live business data connected.";
  $("logout").addEventListener("click",async()=>{await db.auth.signOut();location.replace("../index.html");});
+ let soundOn=true,lastSeen=new Set(),firstLoad=true,toastTimer;
+ function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4200);}
+ function ping(){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.24);o.start();o.stop(c.currentTime+.24);o.onended=()=>c.close();}catch(_){}}
+ $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent="Sound: "+(soundOn?"On":"Off");});
+ let appointments=[],expenses=[],customers=[],services=[],notifications=[];
+ function renderNotifications(){
+  const unread=notifications.filter(n=>!n.read_at).length;$("unreadCount").textContent=unread;
+  const markup=notifications.slice(0,8).map(n=>'<article class="bp-alert '+(!n.read_at?"unread":"")+'"><span class="bp-alert-dot"></span><div><h3>'+safe(n.title)+'</h3><p>'+safe(n.message)+'</p></div><time>'+new Date(n.created_at).toLocaleString("en-NG",{dateStyle:"short",timeStyle:"short"})+'</time></article>').join("")||'<p class="bp-empty">No alerts yet. New bookings will appear here.</p>';
+  $("liveAlerts").innerHTML=markup;$("notificationHistory").innerHTML=notifications.slice(0,25).map(n=>'<article class="bp-alert '+(!n.read_at?"unread":"")+'"><span class="bp-alert-dot"></span><div><h3>'+safe(n.title)+'</h3><p>'+safe(n.message)+'</p></div><time>'+new Date(n.created_at).toLocaleString("en-NG",{dateStyle:"short",timeStyle:"short"})+'</time></article>').join("")||'<p class="bp-empty">Your notification history is empty.</p>';
+ }
+ async function loadNotifications(){
+  const {data,error}=await db.from("admin_notifications").select("id,kind,title,message,created_at,read_at").order("created_at",{ascending:false}).limit(40);
+  if(error){$("liveAlerts").innerHTML='<p class="bp-empty">Alerts are unavailable: '+safe(error.message)+'</p>';return;}
+  const next=data||[];
+  if(!firstLoad){const fresh=next.filter(n=>!lastSeen.has(n.id));if(fresh.length){toast(fresh[0].title+" — "+fresh[0].message);ping();}}
+  lastSeen=new Set(next.map(n=>n.id));notifications=next;renderNotifications();firstLoad=false;
+ }
+ $("markAllRead").addEventListener("click",async()=>{const ids=notifications.filter(n=>!n.read_at).map(n=>n.id);if(!ids.length)return;const {error}=await db.from("admin_notifications").update({read_at:new Date().toISOString()}).in("id",ids);if(error){toast("Could not update alerts.");return;}await loadNotifications();});
+ function renderInsights(){
+  const pending=appointments.filter(a=>a.status==="pending").length,confirmed=appointments.filter(a=>a.status==="confirmed").length,done=appointments.filter(a=>a.status==="completed").length;
+  const todayCount=appointments.filter(a=>a.appointment_date===todayISO&&a.status!=="cancelled").length;
+  const counts={};appointments.forEach(a=>{if(a.status!=="cancelled")counts[a.service_name]=(counts[a.service_name]||0)+1;});
+  const popular=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  const insights=[
+   ["Pending attention",pending?pending+" booking(s) are awaiting confirmation. Review them to keep customers informed.":"No pending bookings right now."],
+   ["Today's schedule",todayCount?todayCount+" appointment(s) are scheduled for today. Check the time column for possible overlaps.":"No appointments are scheduled for today."],
+   ["Service demand",popular?"Most booked service in the loaded records: "+popular[0]+" ("+popular[1]+" bookings).":"More bookings are needed before a popular service can be identified."],
+   ["Completion rate",appointments.length?Math.round(done/appointments.length*100)+"% of recorded bookings are marked completed ("+done+" completed, "+confirmed+" confirmed).":"No booking history is available yet."]
+  ];
+  $("insights").innerHTML=insights.map(x=>'<article class="bp-insight"><strong>'+safe(x[0])+'</strong><p>'+safe(x[1])+'</p></article>').join("");
+ }
  async function load(){
   $("status").textContent="Refreshing business records…";
-  // Load each section independently so one optional panel cannot hide appointments.
-  const [a,e,cResult,s]=await Promise.all([
-   db.from("appointments").select("id,customer_id,service_name,appointment_date,appointment_time,price,discount_percent,discount_amount,final_price,status,customers(full_name,phone)").order("appointment_date",{ascending:false}).order("appointment_time",{ascending:false}),
-   db.from("expenses").select("id,description,amount,expense_date").order("expense_date",{ascending:false}),
-   db.from("customers").select("id,full_name,phone,created_at").order("created_at",{ascending:false}),
-   db.from("services").select("id,name,description,price,updated_at").order("name").order("updated_at")
+  const [a,e,c,s]=await Promise.all([
+   db.from("appointments").select("id,customer_id,service_name,appointment_date,appointment_time,price,discount_percent,discount_amount,final_price,status,customers(full_name,phone)").order("appointment_date",{ascending:false}).order("appointment_time",{ascending:false}).limit(250),
+   db.from("expenses").select("id,description,amount,expense_date").order("expense_date",{ascending:false}).limit(100),
+   db.from("customers").select("id,full_name,phone,created_at").order("created_at",{ascending:false}).limit(30),
+   db.from("services").select("id,name,description,price,updated_at").order("name")
   ]);
-  const errors=[];
-  if(a.error){errors.push("Appointments: "+a.error.message);$("rows").innerHTML='<tr><td colspan="10">Could not load appointments: '+safe(a.error.message)+'</td></tr>';}
-  else{
-   const ap=a.data||[];$("total").textContent=ap.length;
-   const sales=ap.filter(x=>x.status==="completed").reduce((sum,x)=>sum+Number(x.final_price??x.price??0),0);
-   $("sales").textContent=money(sales);
-   $("rows").innerHTML=ap.map(x=>'<tr><td>'+safe(x.customers?.full_name||"Customer")+'</td><td>'+safe(x.customers?.phone||"—")+'</td><td>'+safe(x.service_name)+'</td><td>'+safe(x.appointment_date)+'</td><td>'+safe(x.appointment_time)+'</td><td>'+money(Number(x.final_price??x.price??0)+Number(x.discount_amount||0))+'</td><td>'+safe(x.discount_percent||0)+'% ('+money(x.discount_amount||0)+')</td><td>'+money(x.final_price??x.price)+'</td><td>'+safe(x.status)+'</td><td><select data-status-id="'+safe(x.id)+'"><option value="pending" '+(x.status==="pending"?"selected":"")+'>Pending</option><option value="confirmed" '+(x.status==="confirmed"?"selected":"")+'>Confirmed</option><option value="completed" '+(x.status==="completed"?"selected":"")+'>Completed</option><option value="cancelled" '+(x.status==="cancelled"?"selected":"")+'>Cancelled</option></select></td></tr>').join("")||'<tr><td colspan="10">No appointments yet.</td></tr>';
-   document.querySelectorAll("[data-status-id]").forEach(sel=>sel.addEventListener("change",async()=>{sel.disabled=true;const {error}=await db.from("appointments").update({status:sel.value}).eq("id",sel.dataset.statusId);if(error){$("status").textContent="Appointment update failed: "+error.message;sel.disabled=false;return;}await load();}));
+  if(a.error){$("rows").innerHTML='<tr><td colspan="8">Could not load appointments: '+safe(a.error.message)+'</td></tr>';}else{
+   appointments=a.data||[];$("total").textContent=appointments.length;$("todayBookings").textContent=appointments.filter(x=>x.appointment_date===todayISO&&x.status!=="cancelled").length;
+   const sales=appointments.filter(x=>x.status==="completed").reduce((sum,x)=>sum+Number(x.final_price??x.price??0),0);$("sales").textContent=money(sales);
+   $("rows").innerHTML=appointments.map(x=>'<tr><td>'+safe(x.customers?.full_name||"Customer")+'</td><td>'+safe(x.customers?.phone||"—")+'</td><td>'+safe(x.service_name)+'</td><td>'+safe(x.appointment_date)+'</td><td>'+safe(String(x.appointment_time||"").slice(0,5))+'</td><td>'+money(x.final_price??x.price)+'</td><td>'+safe(x.status)+'</td><td><select data-status-id="'+safe(x.id)+'"><option value="pending" '+(x.status==="pending"?"selected":"")+'>Pending</option><option value="confirmed" '+(x.status==="confirmed"?"selected":"")+'>Confirmed</option><option value="completed" '+(x.status==="completed"?"selected":"")+'>Completed</option><option value="cancelled" '+(x.status==="cancelled"?"selected":"")+'>Cancelled</option></select></td></tr>').join("")||'<tr><td colspan="8">No appointments yet.</td></tr>';
+   document.querySelectorAll("[data-status-id]").forEach(sel=>sel.addEventListener("change",async()=>{sel.disabled=true;const {error}=await db.from("appointments").update({status:sel.value}).eq("id",sel.dataset.statusId);if(error){toast("Status update failed: "+error.message);sel.disabled=false;return;}toast("Appointment status updated.");await load();}));
   }
-  if(e.error){errors.push("Expenses: "+e.error.message);$("expenseRows").textContent="Expenses could not load: "+e.error.message;}
-  else{const ex=e.data||[];const cost=ex.reduce((sum,x)=>sum+Number(x.amount||0),0);$("expenses").textContent=money(cost);$("net").textContent=money(Number($("sales").textContent.replace(/[^0-9.-]/g,""))-cost);$("expenseRows").innerHTML=ex.map(x=>'<article class="profile-detail"><strong>'+safe(x.description)+'</strong><p>'+money(x.amount)+'</p><small>'+safe(x.expense_date)+'</small></article>').join("")||"<p>No expenses recorded.</p>";}
-  if(cResult.error){errors.push("Customers: "+cResult.error.message);$("customers").textContent="Customers could not load: "+cResult.error.message;}
-  else{const cu=cResult.data||[];$("customers").innerHTML=cu.map(x=>'<article class="profile-detail"><strong>'+safe(x.full_name)+'</strong><p>'+safe(x.phone)+'</p><small>Joined '+safe(String(x.created_at||"").slice(0,10))+'</small></article>').join("")||"<p>No customers yet.</p>";}
-  if(s.error){errors.push("Services: "+s.error.message);$("serviceManager").textContent="Services could not load: "+s.error.message;}
-  else{const sv=[...new Map((s.data||[]).map(x=>[x.name,x])).values()];$("serviceManager").innerHTML=sv.map(x=>'<form class="product-card service-edit" data-service-name="'+safe(x.name)+'"><h3>'+safe(x.name)+'</h3><label>Price (₦)<input type="number" min="0" step="50" name="price" value="'+Number(x.price)+'" required></label><button class="gold-button">Save price</button></form>').join("")||"<p>No services configured.</p>";
-   document.querySelectorAll(".service-edit").forEach(form=>form.addEventListener("submit",async ev=>{ev.preventDefault();const price=Number(new FormData(form).get("price"));const {error}=await db.from("services").update({price,updated_at:new Date().toISOString()}).eq("name",form.dataset.serviceName);if(error){$("status").textContent="Service update failed: "+error.message;return;}await load();}));
+  if(e.error){$("expenseRows").textContent="Expenses unavailable: "+e.error.message;}else{expenses=e.data||[];const totalCost=expenses.reduce((sum,x)=>sum+Number(x.amount||0),0);$("net").textContent=money(Number($("sales").textContent.replace(/[^0-9.-]/g,""))-totalCost);$("expenseRows").innerHTML=expenses.slice(0,8).map(x=>'<div class="bp-simple-item"><strong>'+safe(x.description)+'</strong><span>'+money(x.amount)+'<br><small>'+safe(x.expense_date)+'</small></span></div>').join("")||'<p class="bp-empty">No expenses recorded.</p>';}
+  if(c.error){$("customers").textContent="Customers unavailable.";}else{customers=c.data||[];$("customers").innerHTML=customers.slice(0,8).map(x=>'<div class="bp-simple-item"><strong>'+safe(x.full_name)+'</strong><span>'+safe(x.phone||"—")+'<br><small>'+safe(String(x.created_at||"").slice(0,10))+'</small></span></div>').join("")||'<p class="bp-empty">No customers yet.</p>';}
+  if(s.error){$("serviceManager").textContent="Services unavailable: "+s.error.message;}else{services=[...new Map((s.data||[]).map(x=>[x.name,x])).values()];$("serviceManager").innerHTML=services.map(x=>'<article class="bp-service-card"><strong>'+safe(x.name)+'</strong><form data-service="'+safe(x.name)+'"><label>Price (₦)<input name="price" type="number" min="0" step="50" value="'+Number(x.price)+'" required></label><button>Save</button></form></article>').join("")||'<p class="bp-empty">No services configured.</p>';
+   document.querySelectorAll("[data-service]").forEach(form=>form.addEventListener("submit",async ev=>{ev.preventDefault();const price=Number(new FormData(form).get("price"));const {error}=await db.from("services").update({price,updated_at:new Date().toISOString()}).eq("name",form.dataset.service);if(error){toast("Price update failed: "+error.message);return;}toast("Service price saved.");await load();}));
   }
-  $("status").textContent=errors.length?errors.join(" · "):"Business records are up to date.";
+  renderInsights();$("status").textContent="Business records are up to date · "+new Date().toLocaleTimeString("en-NG");
  }
- $("expenseForm").addEventListener("submit",async ev=>{ev.preventDefault();const {error}=await db.from("expenses").insert({description:$("description").value.trim(),amount:Number($("amount").value),expense_date:new Date().toISOString().slice(0,10)});if(error){$("status").textContent=error.message;return;}ev.target.reset();await load();});
- await load();
+ $("expenseForm").addEventListener("submit",async ev=>{ev.preventDefault();const {error}=await db.from("expenses").insert({description:$("description").value.trim(),amount:Number($("amount").value),expense_date:todayISO});if(error){toast("Expense could not be saved: "+error.message);return;}ev.target.reset();toast("Expense saved.");await load();});
+ $("refresh").addEventListener("click",async()=>{await load();await loadNotifications();});
+ await load();await loadNotifications();
+ db.channel("barberpro-admin-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async payload=>{if(payload.new){notifications=[payload.new,...notifications.filter(n=>n.id!==payload.new.id)];renderNotifications();toast(payload.new.title+" — "+payload.new.message);ping();}}).subscribe();
+ db.channel("barberpro-bookings-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"appointments"},()=>load()).on("postgres_changes",{event:"UPDATE",schema:"public",table:"appointments"},()=>load()).subscribe();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadNotifications();load();}});
+ setInterval(()=>{if(!document.hidden){loadNotifications();load();}},60000);
 })();
