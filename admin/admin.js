@@ -62,6 +62,20 @@
   renderInsights();$("status").textContent="Business records are up to date · "+new Date().toLocaleTimeString("en-NG");
  }
  $("expenseForm").addEventListener("submit",async ev=>{ev.preventDefault();const {error}=await db.from("expenses").insert({description:$("description").value.trim(),amount:Number($("amount").value),expense_date:todayISO});if(error){toast("Expense could not be saved: "+error.message);return;}ev.target.reset();toast("Expense saved.");await load();});
+
+ $("aiForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const question=$("aiQuestion").value.trim();if(!question)return;
+  const messages=$("aiMessages"),user=document.createElement("div");user.className="bp-ai-message bp-ai-user";user.textContent=question;messages.appendChild(user);
+  $("aiQuestion").value="";$("aiSend").disabled=true;$("aiSend").textContent="Thinking…";
+  const wait=document.createElement("div");wait.className="bp-ai-message bp-ai-reply";wait.textContent="Checking your business records…";messages.appendChild(wait);messages.scrollTop=messages.scrollHeight;
+  try{
+   const {data,error}=await db.functions.invoke("barberpro-ai-assistant",{body:{question}});
+   if(error)throw error;
+   wait.textContent=data?.answer||"I couldn't generate a response. Please try again.";
+  }catch(err){wait.textContent=err?.message||"AI assistant is not configured yet. Add the OPENAI_API_KEY secret in Supabase to activate it.";}
+  $("aiSend").disabled=false;$("aiSend").textContent="Ask AI";messages.scrollTop=messages.scrollHeight;
+ });
  $("refresh").addEventListener("click",async()=>{await load();await loadNotifications();});
  await load();await loadNotifications();
  db.channel("barberpro-admin-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async payload=>{if(payload.new){notifications=[payload.new,...notifications.filter(n=>n.id!==payload.new.id)];renderNotifications();toast(payload.new.title+" — "+payload.new.message);ping();}}).subscribe();
