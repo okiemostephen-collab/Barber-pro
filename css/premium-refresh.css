@@ -1,0 +1,81 @@
+/* BarberPro Premium Refresh — preserve the original navy / electric-blue / violet identity */
+:root{
+ --bg:#080f2b;--surface:#101a3b;--surface-soft:#14234b;--surface-dark:#080f2b;
+ --ink:#f7f9ff;--muted:#b8c2d9;--muted-light:#d7def0;
+ --accent:#087bff;--accent-strong:#16d9f5;--accent-soft:#182e62;
+ --dark:#080f2b;--dark-secondary:#111c42;--line:#26365f;
+ --success:#32d6a0;--danger:#ff6b82;--warning:#f6c85f;
+ --radius:18px;--radius-large:26px;
+ --shadow:0 14px 40px rgba(0,0,0,.24);--shadow-hover:0 22px 55px rgba(0,0,0,.34);
+ --transition:.22s ease;
+ color-scheme:dark;
+}
+html{scroll-padding-top:100px}
+body{background:var(--bg);color:var(--ink);font-family:Inter,'DM Sans',Arial,sans-serif}
+h1,h2,h3,h4{color:var(--ink)}
+a{transition:color .2s ease}
+.site-header,.main-header,.topbar{position:sticky;top:0;z-index:50;background:rgba(8,15,43,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(22,217,245,.18);color:#fff;padding:13px clamp(18px,5vw,64px);min-height:72px}
+.brand{color:#fff;font-weight:850;letter-spacing:.06em;gap:11px}
+.brand-mark{background:linear-gradient(135deg,#087bff,#8b35f5);color:#fff;border-radius:13px;box-shadow:0 6px 24px #087bff40}
+.brand-accent{color:#16d9f5}
+.main-nav,header nav{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.main-nav a,header nav a{color:#d7def0;font-size:13px;font-weight:700;padding:9px 13px;border-radius:999px}
+.main-nav a:hover,header nav a:hover,header nav a[aria-current=page]{background:#13275a;color:#fff}
+.gold-button,.primary-button,.primary-link,.choose-btn,.guide-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 22px;border:1px solid #087bff;border-radius:999px;background:linear-gradient(100deg,#087bff,#254dff 65%,#8b35f5);color:#fff;font-weight:800;box-shadow:0 8px 24px #087bff35;transition:transform .2s ease,box-shadow .2s ease}
+.gold-button:hover,.primary-button:hover,.primary-link:hover,.choose-btn:hover,.guide-button:hover{transform:translateY(-2px);box-shadow:0 12px 30px #087bff55;color:#fff}
+.text-link{color:#16d9f5;font-weight:800}
+.eyebrow,.page-heading .eyebrow,.section-heading .eyebrow{color:#16d9f5}
+.page-container{width:min(1200px,92%);margin:0 auto;padding:34px 0 70px}
+.page-heading,.section-heading{color:#f7f9ff}
+.page-heading p:not(.eyebrow),.section-heading p:not(.eyebrow){color:#b8c2d9}
+.panel,.stat-card,.dashboard-card,.gallery-card,.service-card,.selected-style-panel,.booking-form-section,.booking-info,.customer-booking-status,.dashboard-welcome,.auth-card{background:linear-gradient(145deg,#111c42,#0c1533);border:1px solid #26365f;color:#f7f9ff;border-radius:20px;box-shadow:var(--shadow)}
+.panel p,.dashboard-card p,.gallery-card p,.booking-info p,.auth-card p{color:#b8c2d9}
+input,select,textarea,.field input,.field select,.field textarea{background:#091432!important;color:#f7f9ff!important;border:1px solid #344775!important;border-radius:12px!important}
+input::placeholder,textarea::placeholder{color:#8998bd}
+label{color:#d7def0}
+table{color:#eaf0ff}th{background:#14234b;color:#b8c2d9}td{border-color:#26365f}tbody tr:hover{background:#13214a}
+.welcome-page{background:#080f2b}
+.welcome-hero{min-height:650px;position:relative;display:flex;align-items:center;padding:65px clamp(20px,6vw,90px);background:linear-gradient(90deg,rgba(8,15,43,.98) 0%,rgba(8,15,43,.88) 42%,rgba(8,15,43,.22) 100%),url('https://images.pexels.com/photos/7388935/pexels-photo-7388935.jpeg?auto=compress&cs=tinysrgb&w=1800') center 38%/cover no-repeat;border-bottom:1px solid #26365f}
+.hero-overlay{display:none}
+.welcome-content{position:relative;z-index:1;width:min(1200px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.72fr);gap:clamp(25px,5vw,70px);align-items:center}
+.welcome-story{max-width:660px}
+.welcome-story h1{font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.065em;margin:12px 0 22px;color:#fff}
+.welcome-story h1 span{color:#087bff;text-shadow:0 8px 32px #087bff30}
+.hero-description{max-width:500px;color:#d7def0;font-size:17px;line-height:1.75;margin-bottom:28px}
+.welcome-story .text-link{display:block;margin-top:18px}
+.auth-card{padding:clamp(22px,3vw,34px);backdrop-filter:blur(16px);background:rgba(10,20,49,.94);border-color:#354a7a}
+.auth-heading h2{font-size:27px;margin:6px 0}
+.auth-form{display:grid;gap:14px}
+.form-group{display:grid;gap:7px}
+.auth-form button{width:100%}
+.signup-disclosure{border-top:1px solid #26365f;margin-top:18px;padding-top:15px;color:#eaf0ff}
+.signup-disclosure summary{cursor:pointer;font-weight:700;color:#16d9f5}
+.signup-content{padding-top:15px}
+.about-section{background:#0d1737;color:#f7f9ff;text-align:center;padding:70px 8%;border-bottom:1px solid #26365f}
+.about-section>p:not(.eyebrow){max-width:680px;margin:0 auto 20px;color:#b8c2d9}
+.site-footer,.main-footer{background:#060b20;color:#b8c2d9;border-top:1px solid #26365f;padding:28px 5%;text-align:center}
+.gallery-hero{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:35px;padding:25px;background:linear-gradient(135deg,#111c42,#0a1330);border:1px solid #26365f;border-radius:24px;margin-bottom:44px}
+.gallery-hero img{width:100%;height:330px;object-fit:cover;border-radius:17px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gallery-card{overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.gallery-card:hover{transform:translateY(-4px);border-color:#087bff}
+.gallery-photo,.gallery-card>img{width:100%;height:240px;object-fit:cover;display:block}
+.gallery-card-content{padding:18px}
+.gallery-card h3{margin:4px 0 8px}
+.style-price,.price,.service-price,.count{color:#16d9f5;font-weight:850}
+.booking-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:22px}
+.booking-form-section,.booking-info{padding:25px}
+.booking-form-section form{display:grid;gap:12px}
+.selected-style-panel{display:grid;grid-template-columns:190px 1fr;gap:22px;padding:18px;margin-bottom:22px;align-items:center}
+.selected-style-photo{width:100%;height:170px;object-fit:cover;border-radius:14px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dashboard-card{overflow:hidden;padding-bottom:18px}
+.dashboard-card h3,.dashboard-card p,.dashboard-card>a{margin-left:18px;margin-right:18px}
+.dashboard-card-photo{height:180px;background-size:cover;background-position:center}
+.dashboard-card>a{display:inline-block;color:#16d9f5;font-weight:800}
+.dashboard-welcome{padding:30px;margin:25px 0}
+.customer-booking-status{padding:24px}
+.back-control{background:#087bff!important;color:#fff!important;border:1px solid #16d9f5!important;border-radius:999px!important;box-shadow:0 7px 22px #087bff40!important}
+@media(max-width:900px){.welcome-content{grid-template-columns:1fr;max-width:720px}.welcome-hero{padding-top:48px;padding-bottom:48px}.auth-card{max-width:560px}.gallery-grid,.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-hero{grid-template-columns:1fr}.booking-layout{grid-template-columns:1fr}}
+@media(max-width:620px){.site-header,.main-header{align-items:flex-start;flex-direction:column;padding:12px 16px}.main-nav,header nav{justify-content:flex-start;gap:3px}.main-nav a,header nav a{font-size:11px;padding:7px 9px}.welcome-hero{min-height:auto;padding:48px 18px;background-position:62% center}.welcome-content{gap:28px}.welcome-story h1{font-size:clamp(43px,13vw,64px)}.hero-description{font-size:15px}.gallery-grid,.dashboard-grid{grid-template-columns:1fr}.gallery-hero img{height:230px}.gallery-card>img{height:250px}.selected-style-panel{grid-template-columns:1fr}.selected-style-photo{height:220px}.booking-form-section,.booking-info{padding:19px}.page-container{width:92%;padding-top:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
