@@ -14,6 +14,14 @@
  function ping(){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.24);o.start();o.stop(c.currentTime+.24);o.onended=()=>c.close();}catch(_){}}
  $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent="Sound: "+(soundOn?"On":"Off");});
  let appointments=[],expenses=[],customers=[],services=[],notifications=[];
+ async function loadDeliveryHistory(){
+  const {data,error}=await db.from("notification_delivery_log").select("id,recipient_type,channel,event_type,recipient,status,error_message,created_at").order("created_at",{ascending:false}).limit(30);
+  if(error){$("notificationHistory").innerHTML='<p class="bp-empty">Delivery history unavailable: '+safe(error.message)+'</p>';return;}
+  const rows=data||[];
+  const delivery=rows.map(n=>'<article class="bp-alert"><span class="bp-alert-dot"></span><div><h3>'+safe(n.event_type.replaceAll("_"," "))+' · '+safe(n.channel)+' · '+safe(n.status)+'</h3><p>'+safe(n.recipient_type)+' · '+safe(n.recipient||"No recipient")+(n.error_message?" · "+safe(n.error_message):"")+'</p></div><time>'+new Date(n.created_at).toLocaleString("en-NG",{dateStyle:"short",timeStyle:"short"})+'</time></article>').join("");
+  const current=$("notificationHistory").innerHTML;
+  $("notificationHistory").innerHTML=delivery+(current?'<h3 class="bp-kicker">IN-DASHBOARD ACTIVITY</h3>'+current:"")||'<p class="bp-empty">No delivery attempts recorded yet.</p>';
+ }
  async function loadNotificationPreferences(){
   const {data,error}=await db.from("notification_preferences").select("*").eq("admin_user_id",ADMIN).maybeSingle();
   if(error){$("notificationStatus").textContent="Settings unavailable";toast("Notification settings could not load: "+error.message);return;}
@@ -102,7 +110,7 @@
   }catch(err){wait.textContent=err?.message||"AI assistant is not configured yet. Add the OPENAI_API_KEY secret in Supabase to activate it.";}
   $("aiSend").disabled=false;$("aiSend").textContent="Ask AI";messages.scrollTop=messages.scrollHeight;
  });
- $("refresh").addEventListener("click",async()=>{await load();await loadNotifications();await loadNotificationPreferences();});
+ $("refresh").addEventListener("click",async()=>{await load();await loadNotifications();await loadNotificationPreferences();await loadDeliveryHistory();});
  await load();await loadNotifications();
  db.channel("barberpro-admin-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async payload=>{if(payload.new){notifications=[payload.new,...notifications.filter(n=>n.id!==payload.new.id)];renderNotifications();toast(payload.new.title+" — "+payload.new.message);ping();browserAlert(payload.new.title,payload.new.message);}}).subscribe();
  db.channel("barberpro-bookings-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"appointments"},()=>load()).on("postgres_changes",{event:"UPDATE",schema:"public",table:"appointments"},()=>load()).subscribe();
