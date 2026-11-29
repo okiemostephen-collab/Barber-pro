@@ -46,3 +46,9 @@
 @keyframes bp-glow{from{transform:scale(.85);opacity:.15}to{transform:scale(1.15);opacity:.3}}
 @keyframes bp-sparkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.bp-scene *,.bp-scene:before{animation:none!important}}
+
+/* Explicitly honour hidden state, including in installed app browsers */
+.bp-intro[hidden]{display:none!important}
+body.bp-welcome-open{overflow:hidden}
+.bp-intro{display:grid}
+.bp-intro.bp-intro-hidden{opacity:0;visibility:hidden;pointer-events:none}
