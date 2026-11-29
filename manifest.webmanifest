@@ -1,0 +1,13 @@
+{
+  "id": "/Barber-pro/",
+  "name": "BarberPro | Your Look. Your Time.",
+  "short_name": "BarberPro",
+  "description": "Book appointments and manage your grooming experience with BarberPro.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080F2B",
+  "theme_color": "#080F2B",
+  "icons": [{"src":"assets/barberpro-app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
