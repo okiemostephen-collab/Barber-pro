@@ -9,5 +9,5 @@
   "orientation": "portrait",
   "background_color": "#080F2B",
   "theme_color": "#080F2B",
-  "icons": [{"src":"assets/barberpro-app-icon.svg?v=2","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [{"src":"assets/barberpro-app-icon-v3.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }
