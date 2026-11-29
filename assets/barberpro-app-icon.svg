@@ -1,7 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#080F2B"/>
-<circle cx="256" cy="256" r="183" fill="none" stroke="#087BFF" stroke-width="12"/>
-<circle cx="256" cy="256" r="157" fill="none" stroke="#8B35F5" stroke-width="5"/>
-<path d="M180 130h105c76 0 119 39 119 101 0 42-22 72-61 87l71 86H317l-60-75h-9v75h-68V130zm68 59v83h35c34 0 52-14 52-42s-18-41-52-41h-35z" fill="#FFFFFF"/>
-<path d="M113 386h286" stroke="#16D9F5" stroke-width="10" stroke-linecap="round"/>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101D49"/><stop offset=".55" stop-color="#080F2B"/><stop offset="1" stop-color="#170B3E"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".28" stop-color="#B8C2D9"/><stop offset=".52" stop-color="#FFFFFF"/><stop offset=".78" stop-color="#7D91B8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16D9F5"/><stop offset=".55" stop-color="#087BFF"/><stop offset="1" stop-color="#8B35F5"/></linearGradient>
+ <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#E9F1FF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#AAB8D5"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<rect x="17" y="17" width="478" height="478" rx="101" fill="none" stroke="url(#blue)" stroke-width="8"/>
+<ellipse cx="256" cy="267" rx="194" ry="154" transform="rotate(-28 256 267)" fill="none" stroke="url(#blue)" stroke-width="13" filter="url(#glow)"/>
+<ellipse cx="256" cy="267" rx="174" ry="135" transform="rotate(-28 256 267)" fill="none" stroke="#8B35F5" stroke-opacity=".6" stroke-width="3"/>
+<!-- barber pole -->
+<g transform="translate(105 135) rotate(-8 34 112)">
+ <rect x="12" y="20" width="46" height="184" rx="18" fill="url(#pole)" stroke="#DDE8FF" stroke-width="4"/>
+ <path d="M14 51L57 24M12 99L58 70M12 147L58 118M14 194L58 165" stroke="#087BFF" stroke-width="19"/>
+ <path d="M14 51L57 24M12 147L58 118" stroke="#E94B67" stroke-width="9"/>
+ <path d="M12 20Q35 -2 58 20M12 204Q35 226 58 204" fill="#B8C2D9" stroke="#FFFFFF" stroke-width="4"/>
+</g>
+<!-- premium B -->
+<path d="M190 119H293C372 119 411 157 411 218C411 258 390 286 354 302C400 316 426 348 426 394C426 461 378 493 294 493H190V119Z" fill="url(#metal)" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="5" transform="translate(0 -30) scale(.88 1) translate(26 0)"/>
+<path d="M242 143V214H291C325 214 343 202 343 178C343 154 325 143 291 143H242ZM242 270V354H300C338 354 357 341 357 312C357 283 338 270 300 270H242Z" fill="#101A3C" opacity=".97" transform="translate(0 -17)"/>
+<!-- scissors -->
+<g transform="translate(0 0)" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none">
+ <circle cx="365" cy="394" r="17"/><circle cx="408" cy="424" r="17"/>
+ <path d="M377 405L448 335M397 410L344 337"/>
+</g>
+<path d="M91 438H421" stroke="#16D9F5" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+<circle cx="419" cy="94" r="8" fill="#16D9F5" filter="url(#glow)"/>
 </svg>
