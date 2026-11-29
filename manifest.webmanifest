@@ -11,6 +11,24 @@
   "theme_color": "#080F2B",
   "icons": [
     {
+      "src": "assets/barberpro-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/barberpro-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/barberpro-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "assets/barberpro-app-icon-v3.svg",
       "sizes": "any",
       "type": "image/svg+xml",
@@ -29,9 +47,9 @@
       "url": "./gallery.html",
       "icons": [
         {
-          "src": "assets/barberpro-app-icon-v3.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
+          "src": "assets/barberpro-app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     }

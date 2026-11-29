@@ -1,11 +1,14 @@
 "use strict";
-const BP_CACHE = "barberpro-shell-v3";
+const BP_CACHE = "barberpro-shell-v4";
 const BP_HOME = "/Barber-pro/";
 const BP_OFFLINE = BP_HOME + "offline.html";
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(BP_CACHE).then(cache => cache.addAll([
     BP_HOME, BP_HOME + "index.html", BP_OFFLINE,
-    BP_HOME + "assets/barberpro-app-icon-v3.svg"
+    BP_HOME + "assets/barberpro-app-icon-v3.svg",
+    BP_HOME + "assets/barberpro-app-icon-192.png",
+    BP_HOME + "assets/barberpro-app-icon-512.png",
+    BP_HOME + "manifest.webmanifest"
   ])).catch(() => {}));
   self.skipWaiting();
 });
