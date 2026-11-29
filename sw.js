@@ -26,8 +26,8 @@ self.addEventListener("push",event=>{
   try{if(event.data)data={...data,...event.data.json()};}catch(_){}
   event.waitUntil(self.registration.showNotification(data.title||"BarberPro",{
     body:data.body||"You have a new update.",
-    icon:"https://okiemostephen-collab.github.io/Barber-pro/assets/favicon.png",
-    badge:"https://okiemostephen-collab.github.io/Barber-pro/assets/favicon.png",
+    icon:"https://okiemostephen-collab.github.io/Barber-pro/assets/barberpro-app-icon-v3.svg",
+    badge:"https://okiemostephen-collab.github.io/Barber-pro/assets/barberpro-app-icon-v3.svg",
     tag:data.tag||"barberpro-update",
     data:{url:data.url||"https://okiemostephen-collab.github.io/Barber-pro/admin/admin-dashboard.html"}
   }));
