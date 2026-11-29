@@ -1,5 +1,5 @@
 "use strict";
-const BP_CACHE = "barberpro-shell-v4";
+const BP_CACHE = "barberpro-shell-v5";
 const BP_HOME = "/Barber-pro/";
 const BP_OFFLINE = BP_HOME + "offline.html";
 self.addEventListener("install", event => {
