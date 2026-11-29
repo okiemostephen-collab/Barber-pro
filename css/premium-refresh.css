@@ -50,3 +50,9 @@ body{font-family:Inter,'DM Sans',Arial,sans-serif}
 @media(max-width:900px){.welcome-content{grid-template-columns:1fr;max-width:720px}.welcome-hero{padding-top:48px;padding-bottom:48px}.auth-card{max-width:560px}.gallery-grid,.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-hero{grid-template-columns:1fr}.booking-layout{grid-template-columns:1fr}}
 @media(max-width:620px){.site-header,.main-header{align-items:flex-start;flex-direction:column;padding:12px 16px}.main-nav,header nav{justify-content:flex-start;gap:3px}.main-nav a,header nav a{font-size:11px;padding:7px 9px}.welcome-hero{min-height:auto;padding:48px 18px;background-position:62% center}.welcome-content{gap:28px}.welcome-story h1{font-size:clamp(43px,13vw,64px)}.hero-description{font-size:15px}.gallery-grid,.dashboard-grid{grid-template-columns:1fr}.gallery-hero img{height:230px}.gallery-card>img{height:250px}.selected-style-panel{grid-template-columns:1fr}.selected-style-photo{height:220px}.booking-form-section,.booking-info{padding:19px}.page-container{width:92%;padding-top:25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+/* The global button styling must never override the HTML hidden attribute. */
+.bp-install-cta[hidden]{display:none!important}
+.bp-install-cta:not([hidden]){display:inline-flex!important}
+.bp-install-help{min-height:1.5em;margin:10px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#B8C2D9)}
