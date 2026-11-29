@@ -9,6 +9,8 @@
     window.matchMedia("(display-mode: fullscreen)").matches ||
     window.navigator.standalone === true;
 
+  const isFirefox = () => /firefox|fennec/i.test(navigator.userAgent);
+
   const showButton = () => {
     if (installButton && !isInstalled()) installButton.hidden = false;
   };
@@ -17,36 +19,34 @@
     if (installButton) installButton.hidden = true;
   };
 
-  const say = (text) => {
-    if (helpText) helpText.textContent = text;
+  const say = (message) => {
+    if (helpText) helpText.textContent = message;
   };
 
-  const installInstructions =
-    "One-tap install is not available yet. In Chrome, open the ⋮ menu and choose Install app or Add to Home screen. If BarberPro is already installed, open it from your home screen.";
+  const firefoxInstructions =
+    "Using Firefox? Tap the ⋮ menu at the top or bottom of Firefox, choose Install, then choose Add to Home Screen and confirm. If your version says Add to Home screen directly, choose that option.";
+
+  const otherBrowserInstructions =
+    "To add BarberPro, open your browser menu and choose Install app or Add to Home screen. Follow the confirmation on your device.";
 
   const startInstall = async () => {
     if (isInstalled()) {
       hideButton();
-      say("BarberPro is already open as an installed app.");
+      say("BarberPro is already open as an installed app. Open its icon from your home screen.");
       return;
     }
 
-    // Use the newer browser install API when the browser supports it.
-    if (typeof navigator.install === "function") {
-      try {
-        await navigator.install();
-        say("BarberPro installation was opened by your browser.");
-      } catch (error) {
-        console.warn("BarberPro navigator.install:", error);
-        say(installInstructions);
-      }
+    // Firefox for Android does not support the Chromium beforeinstallprompt event.
+    // Its supported route is Firefox menu > Install > Add to Home Screen.
+    if (isFirefox()) {
+      say(firefoxInstructions);
       return;
     }
 
-    // beforeinstallprompt is available in Chromium browsers when install is ready.
+    // Chromium browsers expose the install sheet through beforeinstallprompt.
     if (installPrompt) {
       const promptEvent = installPrompt;
-      installPrompt = null; // Each browser prompt can only be used once.
+      installPrompt = null;
       try {
         await promptEvent.prompt();
         const choice = await promptEvent.userChoice;
@@ -60,13 +60,12 @@
       } catch (error) {
         console.warn("BarberPro install prompt:", error);
         showButton();
-        say(installInstructions);
+        say(otherBrowserInstructions);
       }
       return;
     }
 
-    // A browser cannot be forced to display its install sheet without its API/event.
-    say(installInstructions);
+    say(otherBrowserInstructions);
   };
 
   const initialise = () => {
@@ -80,9 +79,10 @@
       hideButton();
       say("BarberPro is already installed on this device. Open it from your home screen.");
     } else {
-      // Keep the action visible even while Chrome is deciding whether to offer its prompt.
       showButton();
-      say("Install BarberPro on your device for quicker access.");
+      say(isFirefox()
+        ? "Firefox users can install BarberPro from the Firefox menu."
+        : "Install BarberPro on your device for quicker access.");
     }
   };
 
@@ -105,7 +105,6 @@
     initialise();
   }
 
-  // Service workers support offline use; they are not a Supabase dependency.
   if ("serviceWorker" in navigator && window.isSecureContext) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js", { scope: "./" })
