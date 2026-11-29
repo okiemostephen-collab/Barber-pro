@@ -1,8 +1,12 @@
 "use strict";
-const BP_CACHE = "barberpro-shell-v1";
+const BP_CACHE = "barberpro-shell-v2";
 const BP_HOME = "/Barber-pro/";
+const BP_OFFLINE = BP_HOME + "offline.html";
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(BP_CACHE).then(cache => cache.addAll([BP_HOME, BP_HOME + "index.html"])).catch(() => {}));
+  event.waitUntil(caches.open(BP_CACHE).then(cache => cache.addAll([
+    BP_HOME, BP_HOME + "index.html", BP_OFFLINE,
+    BP_HOME + "assets/barberpro-app-icon-v3.svg"
+  ])).catch(() => {}));
   self.skipWaiting();
 });
 self.addEventListener("activate", event => {
@@ -18,9 +22,8 @@ self.addEventListener("fetch", event => {
       caches.open(BP_CACHE).then(cache => cache.put(request, copy));
     }
     return response;
-  }).catch(async () => (await caches.match(request)) || (await caches.match(BP_HOME + "index.html"))));
+  }).catch(async () => (await caches.match(request)) || (await caches.match(BP_OFFLINE))));
 });
-"use strict";
 self.addEventListener("push",event=>{
   let data={title:"BarberPro",body:"You have a new update."};
   try{if(event.data)data={...data,...event.data.json()};}catch(_){}
