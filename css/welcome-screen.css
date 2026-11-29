@@ -1,0 +1,16 @@
+/* BarberPro first-launch welcome experience */
+.bp-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:auto;padding:28px 22px;background:radial-gradient(circle at 50% 28%,rgba(8,123,255,.22),transparent 34%),radial-gradient(circle at 85% 80%,rgba(139,53,245,.2),transparent 35%),linear-gradient(145deg,#080F2B 0%,#101b42 55%,#080F2B 100%);color:#fff;text-align:center;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.bp-intro.bp-intro-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.bp-intro-inner{width:min(440px,100%);margin:auto;animation:bp-intro-rise .7s ease both}
+.bp-intro-logo{width:104px;height:104px;margin:0 auto 26px;border:1px solid rgba(22,217,245,.55);border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#087BFF,#5428b9);box-shadow:0 18px 55px rgba(8,123,255,.3),inset 0 1px 0 rgba(255,255,255,.35);font:900 62px Manrope,Arial,sans-serif;color:#fff}
+.bp-intro-brand{margin:0;font:900 clamp(30px,8vw,42px) Manrope,Arial,sans-serif;letter-spacing:.12em}
+.bp-intro-brand span{color:#16D9F5}
+.bp-intro-kicker{margin:13px 0 0;color:#16D9F5;font-size:11px;font-weight:800;letter-spacing:.25em}
+.bp-intro-title{margin:38px 0 14px;font:800 clamp(28px,7vw,38px)/1.15 Manrope,Arial,sans-serif;letter-spacing:-.04em}
+.bp-intro-copy{max-width:360px;margin:0 auto;color:#c7d2ed;font-size:15px;line-height:1.8}
+.bp-intro-tagline{margin:25px 0 28px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.16em}
+.bp-intro-continue{width:min(300px,100%);min-height:54px;border:0;border-radius:999px;background:linear-gradient(100deg,#087BFF,#8B35F5);color:#fff;font-size:13px;font-weight:900;letter-spacing:.12em;box-shadow:0 12px 30px rgba(8,123,255,.28);cursor:pointer}
+.bp-intro-continue:focus-visible{outline:3px solid #16D9F5;outline-offset:4px}
+.bp-intro-foot{margin:22px 0 0;color:#8f9cbe;font-size:10px;letter-spacing:.2em}
+@keyframes bp-intro-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.bp-intro,.bp-intro-inner{animation:none;transition:none}}
