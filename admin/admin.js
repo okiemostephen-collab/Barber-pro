@@ -43,33 +43,60 @@
   for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);
   return output;
  }
- async function enableBackgroundPush(){
+ async function savePushSubscription(subscription){
+  const {error}=await db.functions.invoke("barberpro-push",{body:{action:"subscribe",subscription:subscription.toJSON()}});
+  if(error)throw error;
+ }
+ async function refreshPushStatus(){
+  const help=$("pushHelp"),button=$("enableBrowserAlerts");
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
-   $("pushHelp").textContent="This browser does not support background push notifications. In-dashboard alerts remain available.";
-   return;
+   help.textContent="This browser does not support background push notifications. In-dashboard alerts remain available.";return;
   }
-  const permission=await Notification.requestPermission();
+  try{
+   const permission=Notification.permission;
+   if(permission==="denied"){help.textContent="Notifications are blocked for BarberPro in this browser. Allow them in the browser's site settings to restore phone alerts.";button.disabled=false;button.textContent="Open notification setup";return;}
+   const registration=await navigator.serviceWorker.getRegistration("../")||await navigator.serviceWorker.register("../sw.js",{scope:"../"});
+   const subscription=await registration.pushManager.getSubscription();
+   if(subscription&&permission==="granted"){
+    await savePushSubscription(subscription);
+    help.textContent="Phone notifications are enabled on this device. BarberPro remembers this subscription; you do not need to enable it every time.";
+    button.textContent="Phone notifications enabled ✓";button.disabled=true;return;
+   }
+   help.textContent=permission==="granted"?"Permission is already allowed. Finish the one-time device registration below.":"Enable phone notifications once on this device. Your browser will remember the permission and subscription.";
+   button.disabled=false;button.textContent="Enable phone notifications once";
+  }catch(error){
+   console.warn("Could not restore BarberPro push status:",error);
+   help.textContent="Could not check this device's saved notification subscription. Tap Enable once to retry.";
+   button.disabled=false;
+  }
+ }
+ async function enableBackgroundPush(){
+  const button=$("enableBrowserAlerts"),help=$("pushHelp");
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+   help.textContent="This browser does not support background push notifications. In-dashboard alerts remain available.";return;
+  }
+  button.disabled=true;button.textContent="Connecting…";
+  let permission=Notification.permission;
+  if(permission!=="granted")permission=await Notification.requestPermission();
   if(permission!=="granted"){
-   $("pushHelp").textContent="Notification permission was not granted. Enable it in your browser's site settings and try again.";
-   return;
+   help.textContent=permission==="denied"?"Notifications are blocked. Allow them in your browser's site settings, then return here.":"Notification permission was not granted. You can enable it later.";
+   button.disabled=false;button.textContent="Enable phone notifications once";return;
   }
-  $("pushHelp").textContent="Connecting this device to BarberPro notifications…";
-  const registration=await navigator.serviceWorker.register("../sw.js",{scope:"../"});
+  help.textContent="Registering this device with BarberPro…";
+  const registration=await navigator.serviceWorker.getRegistration("../")||await navigator.serviceWorker.register("../sw.js",{scope:"../"});
   await navigator.serviceWorker.ready;
   const {data:config,error:configError}=await db.functions.invoke("barberpro-push",{body:{action:"public_key"}});
-  if(configError||!config?.public_key)throw new Error("Push keys are not configured in Supabase yet.");
+  if(configError||!config?.public_key)throw new Error("The push sender's VAPID public key is not configured in Supabase. Device permission alone cannot deliver background alerts.");
   let subscription=await registration.pushManager.getSubscription();
-  if(!subscription){
-   subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decodeVapidKey(config.public_key)});
-  }
-  const {error:saveError}=await db.functions.invoke("barberpro-push",{body:{action:"subscribe",subscription:subscription.toJSON()}});
-  if(saveError)throw saveError;
-  $("pushHelp").textContent="This device is subscribed. Background delivery will activate after the secure push sender is configured in Supabase.";
-  toast("This device is registered for BarberPro push notifications.");
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decodeVapidKey(config.public_key)});
+  await savePushSubscription(subscription);
+  help.textContent="Phone notifications are enabled on this device. You only need this setup once unless browser data is cleared or permission is revoked.";
+  button.textContent="Phone notifications enabled ✓";button.disabled=true;
+  toast("BarberPro notifications enabled for this device.");
  }
  $("enableBrowserAlerts").addEventListener("click",async()=>{
   try{await enableBackgroundPush();}
-  catch(error){console.error("Push setup:",error);$("pushHelp").textContent=error?.message||"Could not connect this device. Please try again.";toast("Push setup is not complete yet.");}
+  catch(error){console.error("Push setup:",error);$("pushHelp").textContent=error?.message||"Could not connect this device. Please try again.";const button=$("enableBrowserAlerts");button.disabled=false;button.textContent="Retry phone notification setup";toast("Push setup is not complete yet.");}
  });
  function browserAlert(title,body){
   if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
@@ -140,9 +167,9 @@
   $("aiSend").disabled=false;$("aiSend").textContent="Ask AI";messages.scrollTop=messages.scrollHeight;
  });
  $("refresh").addEventListener("click",async()=>{await load();await loadNotifications();await loadNotificationPreferences();await loadDeliveryHistory();});
- await load();await loadNotifications();
+ await Promise.all([load(),loadNotifications(),loadNotificationPreferences(),loadDeliveryHistory(),refreshPushStatus()]);
  db.channel("barberpro-admin-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async payload=>{if(payload.new){notifications=[payload.new,...notifications.filter(n=>n.id!==payload.new.id)];renderNotifications();toast(payload.new.title+" — "+payload.new.message);ping();browserAlert(payload.new.title,payload.new.message);}}).subscribe();
  db.channel("barberpro-bookings-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"appointments"},()=>load()).on("postgres_changes",{event:"UPDATE",schema:"public",table:"appointments"},()=>load()).subscribe();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadNotifications();load();}});
- setInterval(()=>{if(!document.hidden){loadNotifications();load();}},60000);
+ // Realtime subscriptions keep records fresh; avoid repeating full dashboard queries on a timer.
 })();
