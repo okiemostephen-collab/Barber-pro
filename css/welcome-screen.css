@@ -52,3 +52,20 @@
 body.bp-welcome-open{overflow:hidden}
 .bp-intro{display:grid}
 .bp-intro.bp-intro-hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+/* Install directly from the first welcome screen, before login or registration */
+.bp-intro .bp-install-cta {
+  width: min(320px, 100%);
+  margin: 0 auto 8px;
+  min-height: 56px;
+  display: inline-flex !important;
+}
+.bp-intro .bp-install-help {
+  max-width: 320px;
+  margin: 0 auto 18px;
+  color: #c7d2ed;
+  font-size: 11px;
+}
+.bp-intro .bp-intro-continue {
+  margin-top: 2px;
+}
