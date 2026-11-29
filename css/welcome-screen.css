@@ -98,3 +98,37 @@ body.bp-welcome-open{overflow:hidden}
 .bp-clipper span{left:2px;top:-5px;width:8px;height:7px;background:#fff}
 .bp-spark-one{right:17px;top:48px}
 @media(max-width:380px){.bp-scene{height:176px}.bp-chair{left:84px}.bp-customer{left:99px}.bp-barber{right:14px}.bp-clipper{left:162px}}
+
+
+/* Shared original logo: intro, homepage header and footer */
+.site-header .brand-mark,.site-footer .brand-mark{
+  width:46px;height:46px;flex:0 0 46px;padding:0;overflow:hidden;
+  display:block;border:1px solid rgba(22,217,245,.42);border-radius:13px;
+  background:#080F2B!important;box-shadow:0 8px 24px rgba(8,123,255,.2)!important;
+}
+.site-header .brand-mark img,.site-footer .brand-mark img{
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+
+/* Premium 3D depth for the barber-and-customer welcome scene */
+.bp-scene{
+  perspective:900px;transform-style:preserve-3d;
+  background:radial-gradient(ellipse at 60% 74%,rgba(22,217,245,.2),transparent 38%),linear-gradient(145deg,#142653 0%,#080f2b 64%,#24164d 100%);
+  box-shadow:0 24px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.bp-scene:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.055);border-radius:18px;pointer-events:none;transform:translateZ(18px)}
+.bp-chair{transform:translateZ(18px);box-shadow:0 18px 25px rgba(0,0,0,.34),inset 0 5px 12px rgba(255,255,255,.1)}
+.bp-customer{transform:translateZ(34px);filter:drop-shadow(8px 12px 9px rgba(0,0,0,.28))}
+.bp-customer-head{box-shadow:inset 5px 2px 0 rgba(255,255,255,.12),inset 0 9px 0 #111321,5px 9px 15px rgba(0,0,0,.22)}
+.bp-customer-body{box-shadow:inset 8px 0 12px rgba(255,255,255,.08),0 10px 18px rgba(0,0,0,.22)}
+.bp-barber{transform:translateZ(52px);filter:drop-shadow(9px 12px 9px rgba(0,0,0,.3))}
+.bp-barber-head{box-shadow:inset 5px 2px 0 rgba(255,255,255,.12),inset 0 8px 0 #111321,3px 7px 12px rgba(0,0,0,.24)}
+.bp-barber-body{box-shadow:inset 8px 0 12px rgba(255,255,255,.07),0 10px 18px rgba(0,0,0,.2)}
+.bp-barber-arm{box-shadow:inset 0 3px 4px rgba(255,255,255,.2),0 5px 9px rgba(0,0,0,.2)}
+.bp-clipper{filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.bp-scene-pole{transform:translateZ(8px);box-shadow:0 12px 18px rgba(0,0,0,.2),0 0 20px rgba(22,217,245,.25)}
+.bp-spark{filter:drop-shadow(0 0 7px rgba(22,217,245,.7))}
+@media(prefers-reduced-motion:no-preference){
+  .bp-scene{animation:bp-scene-float 5.5s ease-in-out infinite}
+  @keyframes bp-scene-float{0%,100%{transform:perspective(900px) rotateX(0deg) translateY(0)}50%{transform:perspective(900px) rotateX(1.5deg) translateY(-3px)}}
+}
