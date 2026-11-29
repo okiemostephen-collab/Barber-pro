@@ -15,6 +15,11 @@
   const enterApp = (event) => {
     if (event) event.preventDefault();
     if (screen.dataset.closing === "yes") return;
+
+    // Start the spoken welcome from the visitor's Continue tap.
+    if (typeof window.barberProPlayWelcomeVoice === "function") {
+      window.barberProPlayWelcomeVoice();
+    }
     screen.dataset.closing = "yes";
     screen.classList.add("bp-intro-hidden");
     screen.setAttribute("aria-hidden", "true");
