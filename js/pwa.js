@@ -24,7 +24,7 @@
   };
 
   const firefoxInstructions =
-    "Using Firefox? Tap the ⋮ menu at the top or bottom of Firefox, choose Install, then choose Add to Home Screen and confirm. If your version says Add to Home screen directly, choose that option.";
+    "Firefox on Android uses a home-screen shortcut rather than Chrome’s app-install prompt. Open the Firefox menu and choose Install or Add to Home Screen if available. If neither appears, check Android Settings > Apps > Default apps > Home app and select your phone’s launcher, then reload BarberPro.";
 
   const otherBrowserInstructions =
     "To add BarberPro, open your browser menu and choose Install app or Add to Home screen. Follow the confirmation on your device.";
@@ -80,9 +80,13 @@
       say("BarberPro is already installed on this device. Open it from your home screen.");
     } else {
       showButton();
-      say(isFirefox()
-        ? "Firefox users can install BarberPro from the Firefox menu."
-        : "Install BarberPro on your device for quicker access.");
+      if (isFirefox()) {
+        installButton.textContent = "＋ ADD BARBERPRO TO HOME SCREEN";
+        say("Firefox on Android does not use the Chrome-style install prompt. Tap this button for the correct Firefox and Android steps.");
+      } else {
+        installButton.textContent = "＋ INSTALL BARBERPRO APP";
+        say("Install BarberPro on your device for quicker access.");
+      }
     }
   };
 
