@@ -9,5 +9,31 @@
   "orientation": "portrait",
   "background_color": "#080F2B",
   "theme_color": "#080F2B",
-  "icons": [{"src":"assets/barberpro-app-icon-v3.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "icons": [
+    {
+      "src": "assets/barberpro-app-icon-v3.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Book a haircut",
+      "short_name": "Book",
+      "url": "./gallery.html",
+      "icons": [
+        {
+          "src": "assets/barberpro-app-icon-v3.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
 }
