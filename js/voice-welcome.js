@@ -96,6 +96,14 @@
 
   button.addEventListener("click", speak);
 
+  // Start speech from the Continue tap; mobile browsers are more likely
+  // to allow this than sound that tries to autoplay on page load.
+  window.barberProPlayWelcomeVoice = () => {
+    if (!supported || speaking || speech.speaking) return false;
+    speak();
+    return true;
+  };
+
   if (!supported) {
     button.disabled = true;
     button.textContent = "VOICE NOT AVAILABLE";
