@@ -132,3 +132,28 @@ body.bp-welcome-open{overflow:hidden}
   .bp-scene{animation:bp-scene-float 5.5s ease-in-out infinite}
   @keyframes bp-scene-float{0%,100%{transform:perspective(900px) rotateX(0deg) translateY(0)}50%{transform:perspective(900px) rotateX(1.5deg) translateY(-3px)}}
 }
+
+
+/* Every-launch app splash — short, lightweight and separate from the first-run intro */
+#bpAppSplash{
+  position:fixed;inset:0;z-index:10001;display:grid;place-items:center;
+  padding:24px;background:radial-gradient(circle at 50% 38%,rgba(8,123,255,.24),transparent 36%),
+  linear-gradient(145deg,#080F2B 0%,#101b42 58%,#080F2B 100%);
+  color:#fff;text-align:center;opacity:1;visibility:visible;
+  transition:opacity .38s ease,visibility .38s ease;
+}
+#bpAppSplash .bp-splash-content{display:grid;justify-items:center;gap:15px;animation:bp-splash-enter .55s ease both}
+#bpAppSplash .bp-splash-logo{width:82px;height:82px;border:1px solid rgba(22,217,245,.48);
+  border-radius:23px;overflow:hidden;box-shadow:0 15px 42px rgba(8,123,255,.28)}
+#bpAppSplash .bp-splash-logo img{display:block;width:100%;height:100%;object-fit:cover}
+#bpAppSplash .bp-splash-name{margin:0;font:900 25px/1 Manrope,Arial,sans-serif;letter-spacing:.17em}
+#bpAppSplash .bp-splash-name span{color:#16D9F5}
+#bpAppSplash .bp-splash-line{width:92px;height:3px;border-radius:99px;background:rgba(184,194,217,.2);overflow:hidden}
+#bpAppSplash .bp-splash-line:after{content:"";display:block;width:42%;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#087BFF,#16D9F5);animation:bp-splash-progress .95s ease-in-out infinite}
+#bpAppSplash.bp-splash-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.bp-starting #barberProIntro{display:none!important}
+.bp-starting #bpAppSplash{display:grid}
+@keyframes bp-splash-enter{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bp-splash-progress{from{transform:translateX(-110%)}to{transform:translateX(245%)}}
+@media(prefers-reduced-motion:reduce){#bpAppSplash,#bpAppSplash .bp-splash-content,#bpAppSplash .bp-splash-line:after{animation:none!important;transition:none!important}}
