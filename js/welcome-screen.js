@@ -3,7 +3,7 @@
   const intro = document.getElementById("barberProIntro");
   const splash = document.getElementById("bpAppSplash");
   const continueButton = document.getElementById("bpIntroContinue");
-  if (!intro || !splash || !continueButton) return;
+  // The welcome intro and Continue button must work even when an optional\n  // splash element is not present on this page.\n  if (!intro || !continueButton) return;
 
   const INTRO_KEY = "barberpro-intro-seen-v1";
   const replayRequested = new URLSearchParams(window.location.search).get("welcome") === "1";
