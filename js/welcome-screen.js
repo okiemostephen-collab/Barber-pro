@@ -41,25 +41,10 @@
     if (intro.dataset.closing === "yes") return;
     try { localStorage.setItem(INTRO_KEY, "yes"); } catch (_) {}
 
-    // Preserve the existing tap-to-play welcome narration behaviour.
-    if (typeof window.barberProPlayWelcomeVoice === "function") {
-      window.barberProPlayWelcomeVoice();
-    }
+    // Continue opens the dashboard. The dashboard's existing access guard
+    // sends signed-out visitors to login and preserves the dashboard return path.
     intro.dataset.closing = "yes";
-    intro.classList.add("bp-intro-hidden");
-    intro.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("bp-welcome-open");
-    window.setTimeout(() => {
-      intro.hidden = true;
-      intro.style.display = "none";
-    }, 480);
-
-    // Remove the replay query so a later refresh behaves like a normal launch.
-    if (replayRequested) {
-      const cleanUrl = new URL(window.location.href);
-      cleanUrl.searchParams.delete("welcome");
-      window.history.replaceState({}, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
-    }
+    window.location.assign("dashboard.html");
   };
   continueButton.addEventListener("click", enterApp);
 })();
