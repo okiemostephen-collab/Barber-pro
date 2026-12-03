@@ -1,5 +1,5 @@
 "use strict";
-const BP_CACHE = "barberpro-shell-v8";
+const BP_CACHE = "barberpro-shell-v9";
 const BP_HOME = "/Barber-pro/";
 const BP_OFFLINE = BP_HOME + "offline.html";
 const STATIC_PATTERN = /\\.(?:css|js|mjs|svg|png|webp|jpe?g|woff2?)$/i;
@@ -39,13 +39,13 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(BP_CACHE);
-      const cached = await cache.match(request);
-      const network = updateCache(request, BP_CACHE).catch(() => null);
-      if (cached) {
-        event.waitUntil(network);
-        return cached;
+      try {
+        const fresh = await fetch(request, { cache: "no-store" });
+        if (fresh && fresh.ok) await cache.put(request, fresh.clone());
+        return fresh;
+      } catch (_) {
+        return (await cache.match(request)) || (await cache.match(BP_OFFLINE));
       }
-      return (await network) || (await cache.match(BP_OFFLINE));
     })());
     return;
   }
@@ -53,13 +53,13 @@ self.addEventListener("fetch", event => {
   if (STATIC_PATTERN.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(BP_CACHE);
-      const cached = await cache.match(request);
-      const network = updateCache(request, BP_CACHE).catch(() => null);
-      if (cached) {
-        event.waitUntil(network);
-        return cached;
+      try {
+        const fresh = await fetch(request, { cache: "no-store" });
+        if (fresh && fresh.ok && fresh.type !== "opaque") await cache.put(request, fresh.clone());
+        return fresh;
+      } catch (_) {
+        return (await cache.match(request)) || Response.error();
       }
-      return (await network) || Response.error();
     })());
   }
 });
