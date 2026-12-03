@@ -61,14 +61,12 @@
     if (voiceStatus) voiceStatus.textContent = "Connecting to your BarberPro account…";
 
     try {
-      if (!window.supabase?.createClient) {
-        throw new Error("BarberPro could not load its account connection. Check your internet and try again.");
+      // Reuse the single Supabase client created by auth.js.
+      // Creating another client on the same page can conflict over the saved session.
+      const client = window.barberProSupabase;
+      if (!client?.auth) {
+        throw new Error("BarberPro's account connection is not ready. Refresh the app and try again.");
       }
-
-      const client = window.supabase.createClient(
-        "https://plokfuphzuyqtlbkjchp.supabase.co",
-        "sb_publishable_0uV82cRokH-vR61SZWBE1g_ykq8iBCH"
-      );
 
       const result = await Promise.race([
         client.auth.getSession(),
