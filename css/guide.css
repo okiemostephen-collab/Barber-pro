@@ -12,3 +12,17 @@
 .bp-quick-nav{background:rgba(25,27,35,.97);border-bottom-color:rgba(35,213,232,.28)}
 .bp-quick-nav a{background:#292A35;color:#D9DCE5}
 .bp-quick-nav a:hover,.bp-quick-nav a:focus-visible{background:#23D5E8;color:#191B23}
+
+
+/* Electric Pulse — guided help and quick navigation */
+.bp-guide-launch,.bp-guide-next{background:linear-gradient(100deg,#23D5E8,#8B65F6 60%,#FF477E);color:#191B23}
+.bp-guide-card{border-color:#454653;background:#22222B;color:#fff}
+.bp-guide-kicker,.bp-guide-reading,.bp-guide-count{color:#23D5E8}
+.bp-guide-progress{background:#343542}
+.bp-guide-progress-fill{background:linear-gradient(90deg,#23D5E8,#8B65F6,#FF477E)}
+.bp-guide-pointer{color:#23D5E8}
+.bp-guide-highlight{outline-color:#23D5E8!important}
+.bp-guide-copy{color:#D9DCE5}
+.bp-quick-nav{background:rgba(25,27,35,.97);border-bottom-color:rgba(35,213,232,.28)}
+.bp-quick-nav a{background:#292A35;color:#D9DCE5}
+.bp-quick-nav a:hover,.bp-quick-nav a:focus-visible{background:#23D5E8;color:#191B23}
