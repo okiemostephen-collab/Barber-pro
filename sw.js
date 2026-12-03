@@ -1,5 +1,5 @@
 "use strict";
-const BP_CACHE = "barberpro-shell-v6";
+const BP_CACHE = "barberpro-shell-v7";
 const BP_HOME = "/Barber-pro/";
 const BP_OFFLINE = BP_HOME + "offline.html";
 const STATIC_PATTERN = /\\.(?:css|js|mjs|svg|png|webp|jpe?g|woff2?)$/i;
