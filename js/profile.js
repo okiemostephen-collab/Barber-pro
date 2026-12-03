@@ -3,6 +3,31 @@
  const byId=id=>document.getElementById(id);
  const message=byId("profileMessage");
  const say=text=>{if(message)message.textContent=text;};
+ let activeUserId=null;
+ const avatarPath=choice=>choice==="girl"?"assets/avatar-girl.svg":"assets/avatar-boy.svg";
+ const applyAvatar=choice=>{
+  const selected=choice==="girl"?"girl":"boy";
+  const image=byId("profileAvatarImage");
+  if(image)image.src=avatarPath(selected);
+  document.querySelectorAll("[data-avatar]").forEach(button=>{
+   button.setAttribute("aria-pressed",String(button.dataset.avatar===selected));
+  });
+  return selected;
+ };
+ const showAvatarControls=user=>{
+  activeUserId=user.id;
+  let selected="boy";
+  try{selected=localStorage.getItem("barberpro-avatar-"+user.id)||"boy";}catch(_){}
+  applyAvatar(selected);
+  document.querySelectorAll("[data-avatar]").forEach(button=>{
+   button.addEventListener("click",()=>{
+    const choice=applyAvatar(button.dataset.avatar);
+    try{localStorage.setItem("barberpro-avatar-"+user.id,choice);}catch(_){}
+    const status=byId("avatarMessage");
+    if(status)status.textContent="Profile face updated.";
+   });
+  });
+ };
  const show=(user,profile)=>{
   const name=profile?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split("@")[0]||"BarberPro Customer";
   ["profileName","profileNameDetail"].forEach(id=>{const el=byId(id);if(el)el.textContent=name;});
@@ -20,6 +45,7 @@
   ]);
   if(ready?.error||!ready?.user)throw ready?.error||new Error("Please sign in to view your profile.");
   const {user,customerPromise}=ready;
+  showAvatarControls(user);
   show(user,null);
   const cached=(()=>{try{const item=JSON.parse(localStorage.getItem("barberpro-profile-v2")||"null");return item?.uid===user.id?item.data:null;}catch(_){return null;}})();
   if(cached)show(user,cached);
