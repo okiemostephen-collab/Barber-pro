@@ -24,3 +24,14 @@
 #communityMessage,#reviewMessage{color:#f2c574}
 @media(max-width:800px){.community-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.community-post,.community-review{padding:15px}.community-comment-form{flex-direction:column}.community-comment-form .gold-button{width:100%}}
+
+
+/* Electric Pulse — community and reviews */
+.community-intro{border-color:rgba(35,213,232,.28);background:linear-gradient(120deg,rgba(35,213,232,.12),rgba(34,34,43,.96));color:#fff}
+.community-intro p:last-child,.community-comments h4,#communityMessage,#reviewMessage,.review-stars{color:#23D5E8}
+.community-post,.community-review{border-color:#343542;background:#22222B;color:#fff}
+.community-post-head small,.community-comment small,.community-review small{color:#AAB0BF}
+.community-post-content,.community-review p,.community-comment p{color:#D9DCE5}
+.community-comments{border-color:#343542}
+.community-comment{background:#191B23}
+.community-delete{border-color:rgba(255,71,126,.55);color:#FF8BA9}
