@@ -1,6 +1,7 @@
 /* BarberPro authentication */
 (() => {
  const db=window.supabase.createClient("https://plokfuphzuyqtlbkjchp.supabase.co","sb_publishable_0uV82cRokH-vR61SZWBE1g_ykq8iBCH");
+ window.barberProSupabase=db;
  const ADMIN="00969825-e0d5-4a9b-9b83-81ec1bce6063";
  const $=id=>document.getElementById(id);
  const show=(id,msg,ok)=>{const e=$(id);if(e){e.textContent=msg;e.style.color=ok?"#287a4c":"#b94343";}};
