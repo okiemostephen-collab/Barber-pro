@@ -69,3 +69,44 @@
 .bp-notification-actions .bp-outline-btn{background:#14234b}
 #pushHelp{line-height:1.6;margin-top:12px}
 @media(max-width:620px){.bp-notification-settings{grid-template-columns:1fr}.bp-notification-actions>*{width:100%}}
+
+
+/* BarberPro Electric Pulse — admin dashboard palette alignment */
+.bp-command{
+  --navy:#191B23;--navy2:#22222B;--blue:#23D5E8;--violet:#8B65F6;
+  --cyan:#23D5E8;--silver:#D9DCE5;--line:#343542;
+  background:#191B23;color:#fff;
+}
+.bp-top{background:rgba(25,27,35,.96);border-color:#343542}
+.bp-mark{background:linear-gradient(135deg,#23D5E8,#8B65F6 62%,#FF477E);color:#191B23}
+.bp-welcome h1,.bp-stats strong,.bp-panel-head h2,.bp-alert h3,
+.bp-simple-item strong,.bp-service-card strong{color:#fff}
+.bp-welcome p:last-child,.bp-date,.bp-stats span,.bp-stats small,
+.bp-muted,.bp-empty,.bp-alert p,.bp-simple-item,.bp-alert time{color:#AAB0BF}
+.bp-kicker,.bp-text-btn{color:#23D5E8}
+.bp-section-nav{background:rgba(25,27,35,.97);border-color:#343542}
+.bp-section-nav a{color:#D9DCE5}
+.bp-section-nav a:hover,.bp-section-nav a:focus-visible{background:#292A35;border-color:#23D5E8;color:#23D5E8}
+.bp-stats article,.bp-panel{background:#22222B;border-color:#343542;box-shadow:0 12px 32px rgba(0,0,0,.24)}
+.bp-stats article{border-top-color:#23D5E8}
+.bp-stats article:nth-child(2){border-top-color:#8B65F6}
+.bp-stats article:nth-child(3){border-top-color:#FF477E}
+.bp-stats article:nth-child(4){border-top-color:#28B879}
+.bp-panel-head h2 span{background:rgba(35,213,232,.14);color:#23D5E8}
+.bp-alert,.bp-service-card,.bp-ai-chat,.bp-notification-settings label{background:#191B23;border-color:#343542}
+.bp-alert.unread{background:#292A35;border-color:#23D5E8}
+.bp-command th{background:#292A35;color:#D9DCE5}
+.bp-command td{color:#D9DCE5}
+.bp-command th,.bp-command td{border-color:#343542}
+.bp-command tbody tr:hover{background:#292A35}
+.bp-command select,.bp-expense-form input,.bp-service-grid input,.bp-ai-form input{background:#191B23;color:#fff;border-color:#454653}
+.bp-expense-form label,.bp-service-grid label{color:#D9DCE5}
+.bp-logout,.bp-expense-form button,.bp-service-grid button{background:linear-gradient(100deg,#23D5E8,#8B65F6 62%,#FF477E);border:0;color:#191B23}
+.bp-outline-btn,.bp-quiet{border-color:#454653;color:#D9DCE5}
+.bp-ai-chat-head>span{background:#8B65F6;color:#fff}
+.bp-ai-reply{background:#292A35;color:#D9DCE5}
+.bp-ai-user{background:#23D5E8;color:#191B23}
+.bp-notification-settings strong{color:#fff}
+.bp-notification-settings small{color:#AAB0BF}
+.bp-notification-settings input{accent-color:#23D5E8}
+.bp-toast{background:#22222B;border:1px solid #343542}
