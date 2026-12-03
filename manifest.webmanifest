@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080F2B",
-  "theme_color": "#080F2B",
+  "background_color": "#191B23",
+  "theme_color": "#191B23",
   "icons": [
     {
       "src": "assets/barberpro-app-icon-192.png",
