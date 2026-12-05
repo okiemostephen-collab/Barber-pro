@@ -53,11 +53,24 @@
       <p id="bpVoiceStatus" class="bp-voice-status" aria-live="polite">A short welcome to the BarberPro experience.</p>
       <button type="button" id="installBarberPro" class="gold-button bp-install-cta" aria-describedby="installHelp">＋ INSTALL BARBERPRO APP</button>
       <p id="installHelp" class="bp-install-help" aria-live="polite">Install BarberPro before creating an account or booking.</p>
-      <button class="bp-intro-continue" id="bpIntroContinue" type="button">CONTINUE TO DASHBOARD <span aria-hidden="true">→</span></button>
+      <button class="bp-intro-continue" id="bpIntroContinue" type="button">WATCH BARBERPRO INTRO <span aria-hidden="true">▶</span></button>
       <p class="bp-intro-foot">THE BARBERPRO EXPERIENCE</p>
     </div>
   </section>
 
+
+  <!-- CINEMATIC INTRO VIDEO: shown after the welcome screen -->
+  <section class="bp-video-stage" id="bpVideoStage" hidden aria-label="BarberPro cinematic introduction">
+    <div class="bp-video-wrap">
+      <p class="bp-video-label">THE BARBERPRO EXPERIENCE</p>
+      <video id="bpIntroVideo" playsinline controls preload="metadata">
+        <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MU8LT76UYcIXFFTrM01QLwwmRr/BarberPro_Cinematic_Intro.mp4" type="video/mp4">
+        Your browser does not support MP4 video.
+      </video>
+      <button type="button" class="bp-video-skip" id="bpVideoSkip">SKIP VIDEO · CONTINUE TO BARBERPRO →</button>
+      <p class="bp-video-hint" id="bpVideoHint" aria-live="polite">Enjoy the introduction. You can skip it at any time.</p>
+    </div>
+  </section>
 
   <!-- HEADER -->
   <header class="site-header">
