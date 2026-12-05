@@ -7,6 +7,10 @@
   const loginForm = document.getElementById("loginForm");
   const loginMessage = document.getElementById("loginMessage");
   const loginEmail = document.getElementById("loginEmail");
+  const videoStage = document.getElementById("bpVideoStage");
+  const introVideo = document.getElementById("bpIntroVideo");
+  const videoSkip = document.getElementById("bpVideoSkip");
+
 
   if (!intro || !continueButton) return;
 
@@ -107,5 +111,38 @@
     }
   };
 
-  continueButton.addEventListener("click", enterApp);
+
+  const finishVideo = () => {
+    if (!videoStage || videoStage.hidden) return;
+    videoStage.hidden = true;
+    videoStage.setAttribute("aria-hidden", "true");
+    if (introVideo) {
+      introVideo.pause();
+      try { introVideo.currentTime = 0; } catch (_) {}
+    }
+    enterApp();
+  };
+
+  const startVideo = async (event) => {
+    if (event) event.preventDefault();
+    if (!videoStage || !introVideo) {
+      enterApp();
+      return;
+    }
+    videoStage.hidden = false;
+    videoStage.setAttribute("aria-hidden", "false");
+    if (voiceStatus) voiceStatus.textContent = "Now playing the BarberPro cinematic introduction.";
+    try {
+      await introVideo.play();
+    } catch (error) {
+      const hint = document.getElementById("bpVideoHint");
+      if (hint) hint.textContent = "Tap Play on the video, or skip to continue to BarberPro.";
+      introVideo.controls = true;
+    }
+  };
+
+  continueButton.addEventListener("click", startVideo);
+  if (introVideo) introVideo.addEventListener("ended", finishVideo);
+  if (videoSkip) videoSkip.addEventListener("click", finishVideo);
+
 })();
