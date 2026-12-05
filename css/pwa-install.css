@@ -35,3 +35,6 @@
 .bp-install-cta{border-color:#23D5E8!important;background:linear-gradient(105deg,#23D5E8,#8B65F6 58%,#FF477E)!important;color:#191B23!important;box-shadow:0 10px 28px rgba(35,213,232,.2)}
 .bp-install-cta:focus-visible{outline-color:#23D5E8}
 .bp-install-help{color:#D9DCE5}
+
+.bp-install-help{max-width:340px;margin:4px auto 14px;color:#F0F2F7;font-size:12px;line-height:1.55}
+#installBarberPro{touch-action:manipulation}
