@@ -35,6 +35,14 @@
     intro.removeAttribute("data-closing");
     intro.setAttribute("aria-hidden", "false");
     document.body.classList.add("bp-welcome-open");
+
+    // Keep the welcome short: reveal the public homepage automatically after 9 seconds.
+    window.setTimeout(() => {
+      if (intro.hidden) return;
+      try { localStorage.setItem(INTRO_KEY, "yes"); } catch (_) {}
+      if (introVideo) introVideo.pause();
+      closeIntro();
+    }, 9000);
   };
 
   const closeIntro = () => {
@@ -113,13 +121,6 @@
   };
 
 
-  const finishVideo = () => {
-    if (!introVideo || introVideo.dataset.finished === "yes") return;
-    introVideo.dataset.finished = "yes";
-    if (speech) speech.cancel();
-    enterApp();
-  };
-
   const startVideo = async () => {
     if (!introVideo) return;
     if (voiceStatus) voiceStatus.textContent = "Your BarberPro introduction is playing.";
@@ -175,7 +176,6 @@
   if (shouldShowIntro && introVideo) {
     continueButton.textContent = "INTRO PLAYING…";
     continueButton.disabled = true;
-    introVideo.addEventListener("ended", finishVideo, { once: true });
     introVideo.addEventListener("error", () => {
       if (voiceStatus) voiceStatus.textContent = "The intro video could not load. Please check your connection and refresh.";
       continueButton.textContent = "CONTINUE TO BARBERPRO";
