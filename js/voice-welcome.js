@@ -1,120 +1,58 @@
 "use strict";
 (() => {
-  const button = document.getElementById("bpVoiceWelcome");
+  const button = document.getElementById("bpVideoSound");
   const status = document.getElementById("bpVoiceStatus");
-  if (!button || !status) return;
-
-  const welcomeText =
-    "Welcome to BarberPro. Your look, your time. Explore haircut styles, discover haircare guidance, and book your next haircut with ease. Create an account to get started, or sign in to manage your grooming dashboard. BarberPro. Your grooming journey starts here.";
-
   const speech = window.speechSynthesis;
-  const supported = Boolean(
-    speech &&
-    typeof window.SpeechSynthesisUtterance === "function" &&
-    typeof speech.speak === "function"
-  );
+  const supported = Boolean(speech && typeof window.SpeechSynthesisUtterance === "function" && typeof speech.speak === "function");
+  const welcomeText = "Welcome to BarberPro. Your look, your time. Explore haircut styles, discover haircare guidance, and book your next haircut with ease. Your grooming journey starts here.";
   let speaking = false;
-  let requestId = 0;
 
-  const setStatus = (message) => { status.textContent = message; };
-  const setButton = (label, pressed) => {
-    button.textContent = label;
-    button.setAttribute("aria-pressed", String(pressed));
-  };
-
-  const stop = (message) => {
-    requestId += 1;
+  const setStatus = (message) => { if (status) status.textContent = message; };
+  const stop = () => {
     if (supported) speech.cancel();
     speaking = false;
-    setButton("▶ LISTEN TO BARBERPRO", false);
-    if (message) setStatus(message);
+    if (button) { button.textContent = "▶ PLAY BARBERPRO VOICE"; button.setAttribute("aria-pressed", "false"); }
+    setStatus("Welcome voice stopped.");
   };
 
-  const chooseEnglishVoice = () => {
-    let voices = [];
-    try { voices = speech.getVoices(); } catch (_) {}
-    return voices.find(v => /^en(-|_)/i.test(v.lang) && /natural|neural|google|microsoft/i.test(v.name))
-      || voices.find(v => /^en(-|_)/i.test(v.lang))
-      || null;
-  };
-
-  const speak = () => {
+  const play = () => {
     if (!supported) {
-      setStatus("This browser does not provide speech playback. You can still use BarberPro normally.");
-      return;
+      setStatus("Voice playback is not supported by this browser. You can still use BarberPro.");
+      return false;
     }
-
-    if (speaking || speech.speaking) {
-      stop("Welcome voice stopped.");
-      return;
-    }
-
-    const currentRequest = ++requestId;
+    if (speaking || speech.speaking) { stop(); return false; }
     const utterance = new SpeechSynthesisUtterance(welcomeText);
     utterance.lang = "en-US";
     utterance.rate = 0.9;
     utterance.pitch = 1;
-    utterance.volume = 0.85;
-
-    const voice = chooseEnglishVoice();
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-    }
-
+    utterance.volume = 1;
+    const voices = speech.getVoices();
+    const voice = voices.find(v => /^en(-|_)/i.test(v.lang) && /natural|neural|google|microsoft/i.test(v.name))
+      || voices.find(v => /^en(-|_)/i.test(v.lang));
+    if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
     utterance.onstart = () => {
-      if (currentRequest !== requestId) return;
       speaking = true;
-      setButton("■ STOP WELCOME", true);
-      setStatus("Playing the BarberPro welcome.");
+      if (button) { button.textContent = "■ STOP BARBERPRO VOICE"; button.setAttribute("aria-pressed", "true"); }
+      setStatus("Playing the BarberPro welcome voice.");
     };
     utterance.onend = () => {
-      if (currentRequest !== requestId) return;
       speaking = false;
-      setButton("▶ LISTEN AGAIN", false);
-      setStatus("Welcome finished. You can listen again whenever you like.");
+      if (button) { button.textContent = "▶ PLAY BARBERPRO VOICE"; button.setAttribute("aria-pressed", "false"); }
+      setStatus("Welcome voice finished.");
     };
-    utterance.onerror = (event) => {
-      if (currentRequest !== requestId) return;
+    utterance.onerror = () => {
       speaking = false;
-      setButton("▶ TRY VOICE AGAIN", false);
-      const reason = event && event.error ? String(event.error) : "playback unavailable";
-      setStatus("Voice playback could not start (" + reason + "). Check your phone's media volume and try again.");
+      if (button) { button.textContent = "▶ PLAY BARBERPRO VOICE"; button.setAttribute("aria-pressed", "false"); }
+      setStatus("Voice playback could not start. Check media volume and try again.");
     };
-
-    setStatus("Starting the BarberPro welcome voice…");
-    setButton("■ STOP WELCOME", true);
-    try {
-      // The speech request is made directly from the visitor's button tap.
-      speech.speak(utterance);
-    } catch (error) {
-      speaking = false;
-      setButton("▶ TRY VOICE AGAIN", false);
-      setStatus("Your browser could not start speech playback. You can still use BarberPro normally.");
-    }
+    try { speech.speak(utterance); return true; }
+    catch (_) { setStatus("Your browser could not start the welcome voice."); return false; }
   };
 
-  button.addEventListener("click", speak);
-
-  // Start speech from the Continue tap; mobile browsers are more likely
-  // to allow this than sound that tries to autoplay on page load.
-  window.barberProPlayWelcomeVoice = () => {
-    if (!supported || speaking || speech.speaking) return false;
-    speak();
-    return true;
-  };
-
-  if (!supported) {
-    button.disabled = true;
-    button.textContent = "VOICE NOT AVAILABLE";
-    setStatus("Speech playback is unavailable in this browser. BarberPro remains fully usable.");
-  } else {
-    setStatus("Tap Listen to hear a short introduction to BarberPro.");
-  }
-
+  window.barberProPlayWelcomeVoice = play;
+  if (button) button.addEventListener("click", play);
+  if (!supported && button) button.disabled = true;
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && (speaking || speech.speaking)) {
-      stop("Welcome voice paused because you left this page.");
-    }
+    if (document.hidden && speaking) stop();
   });
 })();
