@@ -213,3 +213,73 @@ body.bp-welcome-open{overflow:hidden}
 #bpAppSplash{background:radial-gradient(circle at 50% 38%,rgba(35,213,232,.22),transparent 36%),radial-gradient(circle at 80% 78%,rgba(255,71,126,.16),transparent 32%),linear-gradient(145deg,#191B23 0%,#22222B 58%,#191B23 100%)}
 #bpAppSplash .bp-splash-name span{color:#23D5E8}
 #bpAppSplash .bp-splash-progress{background:linear-gradient(90deg,#23D5E8,#8B65F6,#FF477E)}
+
+
+/* HYBRID OPENING MOTION — cinematic reveal + restrained futuristic energy
+   Opening screen only. Existing artwork, logo, voice, install and navigation stay intact. */
+@media (prefers-reduced-motion: no-preference) {
+  .bp-intro-inner { animation: bp-hybrid-enter .95s cubic-bezier(.2,.75,.2,1) both; }
+  .bp-scene {
+    animation: bp-hybrid-scene 7s ease-in-out .25s infinite;
+    transform-origin: 50% 58%;
+    will-change: transform;
+  }
+  .bp-scene:before {
+    animation: bp-hybrid-light 6s ease-in-out infinite alternate;
+  }
+  .bp-scene-glow { animation: bp-glow 5s ease-in-out infinite alternate; }
+  .bp-intro-logo { animation: bp-hybrid-logo .9s cubic-bezier(.2,.8,.2,1) .12s both; }
+  .bp-intro-brand { animation: bp-hybrid-copy .7s ease .24s both; }
+  .bp-intro-kicker { animation: bp-hybrid-copy .7s ease .34s both; }
+  .bp-intro-title { animation: bp-hybrid-copy .8s ease .42s both; }
+  .bp-intro-copy { animation: bp-hybrid-copy .8s ease .52s both; }
+  .bp-intro-tagline { animation: bp-hybrid-copy .8s ease .62s both; }
+  .bp-intro .bp-voice-cta,
+  .bp-intro .bp-install-cta,
+  .bp-intro .bp-intro-continue { animation: bp-hybrid-cta .75s ease .7s both; }
+  .bp-scene-pole { animation: bp-hybrid-pole 5s ease-in-out infinite; }
+  .bp-spark-one { animation: bp-sparkle 2.2s ease-in-out infinite; }
+  .bp-spark-two { animation: bp-sparkle 2.6s ease-in-out .55s infinite; }
+}
+@keyframes bp-hybrid-enter {
+  from { opacity:0; transform:translateY(22px) scale(.985); filter:blur(5px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes bp-hybrid-scene {
+  0%,100% { transform:perspective(900px) rotateY(-2deg) rotateX(0deg) translateY(0); }
+  50% { transform:perspective(900px) rotateY(2deg) rotateX(1.4deg) translateY(-4px); }
+}
+@keyframes bp-hybrid-light {
+  from { opacity:.55; transform:translateX(-9px) scale(.96); }
+  to { opacity:1; transform:translateX(10px) scale(1.06); }
+}
+@keyframes bp-hybrid-logo {
+  from { opacity:0; transform:translateY(12px) scale(.88) rotate(-5deg); }
+  to { opacity:1; transform:translateY(0) scale(1) rotate(0); }
+}
+@keyframes bp-hybrid-copy {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes bp-hybrid-cta {
+  from { opacity:0; transform:translateY(9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes bp-hybrid-pole {
+  0%,100% { filter:drop-shadow(0 0 5px rgba(35,213,232,.1)); }
+  50% { filter:drop-shadow(0 0 11px rgba(35,213,232,.32)); }
+}
+@media (max-width: 420px) {
+  .bp-intro { padding:18px 16px; }
+  .bp-scene { margin-bottom:19px; }
+  .bp-intro-title { margin-top:27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-intro-inner,.bp-scene,.bp-scene:before,.bp-scene-glow,
+  .bp-intro-logo,.bp-intro-brand,.bp-intro-kicker,.bp-intro-title,
+  .bp-intro-copy,.bp-intro-tagline,.bp-intro .bp-voice-cta,
+  .bp-intro .bp-install-cta,.bp-intro .bp-intro-continue,
+  .bp-scene-pole,.bp-spark-one,.bp-spark-two {
+    animation:none!important; filter:none!important; will-change:auto!important;
+  }
+}
