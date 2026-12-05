@@ -135,7 +135,7 @@
     // source to a concise 9-second brand introduction.
     introVideo.muted = true;
     introVideo.controls = false;
-    introVideo.playbackRate = 1.667;
+    introVideo.playbackRate = 1.3;
     try {
       await introVideo.play();
     } catch (error) {
