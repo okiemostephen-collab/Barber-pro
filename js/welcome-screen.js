@@ -116,6 +116,7 @@
   const finishVideo = () => {
     if (!introVideo || introVideo.dataset.finished === "yes") return;
     introVideo.dataset.finished = "yes";
+    if (speech) speech.cancel();
     enterApp();
   };
 
@@ -135,19 +136,51 @@
     }
   };
 
-  // Sound is enabled only after a direct tap because mobile browsers block audible autoplay.
+  // The uploaded source MP4 has no audio stream, so speak a clear welcome narration over it.
+  const voiceText = "Welcome to BarberPro. Your look, your time. Discover your next style, explore haircut inspiration, and book your next appointment with ease. BarberPro. Your grooming journey starts here.";
+  const speech = window.speechSynthesis;
+  let videoNarration = null;
   if (videoSoundButton && introVideo) {
     videoSoundButton.addEventListener("click", async () => {
-      introVideo.muted = false;
-      introVideo.volume = 1;
-      try {
-        if (introVideo.paused) await introVideo.play();
-        videoSoundButton.textContent = "🔊 VIDEO SOUND ON";
+      const Speech = window.SpeechSynthesisUtterance;
+      if (!speech || !Speech) {
+        if (voiceStatus) voiceStatus.textContent = "Voice playback is not supported by this browser. Please use the Listen to BarberPro button.";
+        return;
+      }
+      speech.cancel();
+      videoNarration = new Speech(voiceText);
+      videoNarration.lang = "en-US";
+      videoNarration.rate = 0.88;
+      videoNarration.pitch = 1;
+      videoNarration.volume = 1;
+      const voices = speech.getVoices();
+      const preferred = voices.find(v => /^en(-|_)/i.test(v.lang) && /natural|neural|google|microsoft/i.test(v.name))
+        || voices.find(v => /^en(-|_)/i.test(v.lang));
+      if (preferred) { videoNarration.voice = preferred; videoNarration.lang = preferred.lang; }
+      videoNarration.onstart = () => {
+        videoSoundButton.textContent = "■ STOP BARBERPRO VOICE";
         videoSoundButton.setAttribute("aria-pressed", "true");
-        if (voiceStatus) voiceStatus.textContent = "Video sound is on. Adjust your phone volume to hear the barber clearly.";
-      } catch (error) {
-        introVideo.muted = true;
-        if (voiceStatus) voiceStatus.textContent = "Tap Play on the video, then turn the sound on.";
+        if (voiceStatus) voiceStatus.textContent = "BarberPro welcome voice is playing. Turn up your media volume.";
+      };
+      videoNarration.onend = () => {
+        videoSoundButton.textContent = "🔊 HEAR BARBERPRO VOICE";
+        videoSoundButton.setAttribute("aria-pressed", "false");
+        if (voiceStatus) voiceStatus.textContent = "Welcome narration finished.";
+      };
+      videoNarration.onerror = () => {
+        videoSoundButton.textContent = "🔊 TRY VOICE AGAIN";
+        videoSoundButton.setAttribute("aria-pressed", "false");
+        if (voiceStatus) voiceStatus.textContent = "Voice playback failed. Check media volume and try again.";
+      };
+      if (speech.speaking) {
+        speech.cancel();
+        videoSoundButton.textContent = "🔊 HEAR BARBERPRO VOICE";
+        videoSoundButton.setAttribute("aria-pressed", "false");
+        return;
+      }
+      try { speech.speak(videoNarration); }
+      catch (_) {
+        if (voiceStatus) voiceStatus.textContent = "Could not start voice playback. Try the Listen to BarberPro button.";
       }
     });
   }
