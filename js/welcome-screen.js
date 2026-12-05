@@ -8,6 +8,9 @@
   const loginMessage = document.getElementById("loginMessage");
   const loginEmail = document.getElementById("loginEmail");
   const introVideo = document.getElementById("bpIntroVideo");
+  const videoSoundButton = document.getElementById("bpVideoSound");
+  const websiteCta = document.getElementById("bpWebsiteCta");
+
 
 
   if (!intro || !continueButton) return;
@@ -120,6 +123,7 @@
     if (!introVideo) return;
     if (voiceStatus) voiceStatus.textContent = "Your BarberPro introduction is playing.";
     introVideo.muted = true;
+    introVideo.volume = 1;
     introVideo.controls = true;
     introVideo.playbackRate = 1.667;
     try {
@@ -130,6 +134,32 @@
       if (voiceStatus) voiceStatus.textContent = "Tap Play on the video to start your BarberPro introduction.";
     }
   };
+
+  // Sound is enabled only after a direct tap because mobile browsers block audible autoplay.
+  if (videoSoundButton && introVideo) {
+    videoSoundButton.addEventListener("click", async () => {
+      introVideo.muted = false;
+      introVideo.volume = 1;
+      try {
+        if (introVideo.paused) await introVideo.play();
+        videoSoundButton.textContent = "🔊 VIDEO SOUND ON";
+        videoSoundButton.setAttribute("aria-pressed", "true");
+        if (voiceStatus) voiceStatus.textContent = "Video sound is on. Adjust your phone volume to hear the barber clearly.";
+      } catch (error) {
+        introVideo.muted = true;
+        if (voiceStatus) voiceStatus.textContent = "Tap Play on the video, then turn the sound on.";
+      }
+    });
+  }
+
+  // This CTA closes the welcome overlay and reveals the public BarberPro website.
+  if (websiteCta) {
+    websiteCta.addEventListener("click", () => {
+      try { localStorage.setItem(INTRO_KEY, "yes"); } catch (_) {}
+      if (introVideo) introVideo.pause();
+      closeIntro();
+    });
+  }
 
   // Show the real video inside the welcome screen and start it as soon as the welcome appears.
   if (shouldShowIntro && introVideo) {
