@@ -142,7 +142,7 @@
       const synth = window.speechSynthesis;
       if (synth && synth.speaking) {
         synth.cancel();
-        videoSoundButton.textContent = "🔊 HEAR BARBERPRO VOICE";
+        videoSoundButton.textContent = "▶ PLAY BARBERPRO VOICE";
         videoSoundButton.setAttribute("aria-pressed", "false");
         if (voiceStatus) voiceStatus.textContent = "Welcome voice stopped.";
         return;
@@ -154,10 +154,10 @@
           videoSoundButton.textContent = "■ STOP BARBERPRO VOICE";
           videoSoundButton.setAttribute("aria-pressed", "true");
         } else if (voiceStatus) {
-          voiceStatus.textContent = "Voice is unavailable in this browser. Try the separate Listen to BarberPro button.";
+          voiceStatus.textContent = "Voice playback is unavailable in this browser. Please try another supported browser.";
         }
       } else if (voiceStatus) {
-        voiceStatus.textContent = "The welcome voice is still loading. Please tap again in a moment.";
+        voiceStatus.textContent = "Preparing the spoken welcome. Please tap again in a moment.";
       }
     });
   }
