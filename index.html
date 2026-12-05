@@ -26,22 +26,12 @@
   <!-- BARBERPRO FIRST-LAUNCH WELCOME -->
   <section class="bp-intro" id="barberProIntro" role="dialog" aria-modal="true" aria-labelledby="bpIntroTitle">
     <div class="bp-intro-inner">
-      <div class="bp-scene" role="img" aria-label="Animated illustration of a barber giving a customer a haircut">
-        <div class="bp-scene-glow"></div>
-        <div class="bp-scene-pole"><span></span></div>
-        <div class="bp-chair"></div>
-        <div class="bp-customer">
-          <div class="bp-customer-neck"></div>
-          <div class="bp-customer-head"><i></i></div>
-          <div class="bp-customer-body"></div>
-        </div>
-        <div class="bp-barber">
-          <div class="bp-barber-body"></div>
-          <div class="bp-barber-head"><i></i></div>
-          <div class="bp-barber-arm"></div>
-        </div>
-        <div class="bp-clipper"><span></span></div>
-        <span class="bp-spark bp-spark-one">✦</span><span class="bp-spark bp-spark-two">✧</span>
+      <div class="bp-welcome-video-frame">
+        <video id="bpIntroVideo" class="bp-welcome-video" playsinline muted autoplay preload="auto">
+          <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MU8LT76UYcIXFFTrM01QLwwmRr/1d835234-f9f3-43e1-a57d-a540a850ba42.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+        <span class="bp-video-overlay-label">THE BARBERPRO EXPERIENCE</span>
       </div>
       <div class="bp-intro-logo" aria-hidden="true"><img src="assets/barberpro-app-icon-v3.svg" alt=""></div>
       <p class="bp-intro-brand">BARBER<span>PRO</span></p>
@@ -58,18 +48,6 @@
     </div>
   </section>
 
-
-  <!-- CINEMATIC INTRO VIDEO: shown after the welcome screen -->
-  <section class="bp-video-stage" id="bpVideoStage" hidden aria-label="BarberPro cinematic introduction">
-    <div class="bp-video-wrap">
-      <p class="bp-video-label">THE BARBERPRO EXPERIENCE</p>
-      <video id="bpIntroVideo" playsinline muted autoplay preload="auto">
-        <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MU8LT76UYcIXFFTrM01QLwwmRr/1d835234-f9f3-43e1-a57d-a540a850ba42.mp4" type="video/mp4">
-        Your browser does not support MP4 video.
-      </video>
-      <p class="bp-video-hint" id="bpVideoHint" aria-live="polite">Your BarberPro experience is starting…</p>
-    </div>
-  </section>
 
   <!-- HEADER -->
   <header class="site-header">
