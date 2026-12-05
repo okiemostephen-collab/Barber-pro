@@ -328,3 +328,25 @@ body.bp-welcome-open{overflow:hidden}
   .bp-intro-copy{font-size:13px;line-height:1.5}
   .bp-intro-logo{width:70px;height:70px;margin-bottom:12px}
 }
+
+
+/* Welcome video sound control and direct website entry */
+.bp-video-sound{
+  position:absolute;right:10px;top:10px;z-index:2;min-height:36px;
+  padding:8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;
+  background:rgba(8,9,13,.82);color:#fff;font-size:10px;font-weight:900;
+  letter-spacing:.05em;cursor:pointer;backdrop-filter:blur(8px);
+}
+.bp-video-sound:focus-visible,.bp-website-cta:focus-visible{
+  outline:3px solid #23D5E8;outline-offset:3px;
+}
+.bp-intro .bp-website-cta{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:min(300px,100%);min-height:50px;margin:10px auto 0;padding:12px 18px;
+  border:1px solid rgba(35,213,232,.55);border-radius:999px;
+  background:rgba(35,213,232,.1);color:#fff;text-decoration:none;
+  font-size:12px;font-weight:900;letter-spacing:.08em;
+}
+@media(max-width:380px){
+  .bp-video-sound{font-size:9px;padding:7px 9px}
+}
