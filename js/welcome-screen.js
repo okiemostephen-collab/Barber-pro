@@ -9,7 +9,6 @@
   const loginEmail = document.getElementById("loginEmail");
   const videoStage = document.getElementById("bpVideoStage");
   const introVideo = document.getElementById("bpIntroVideo");
-  const videoSkip = document.getElementById("bpVideoSkip");
 
 
   if (!intro || !continueButton) return;
@@ -132,17 +131,29 @@
     videoStage.hidden = false;
     videoStage.setAttribute("aria-hidden", "false");
     if (voiceStatus) voiceStatus.textContent = "Now playing the BarberPro cinematic introduction.";
+    // Muted autoplay is permitted by most mobile browsers. Speed up the 15-second
+    // source to a concise 9-second brand introduction.
+    introVideo.muted = true;
+    introVideo.controls = false;
+    introVideo.playbackRate = 1.667;
     try {
       await introVideo.play();
     } catch (error) {
       const hint = document.getElementById("bpVideoHint");
-      if (hint) hint.textContent = "Tap Play on the video, or skip to continue to BarberPro.";
+      if (hint) hint.textContent = "Tap the video to start your short BarberPro introduction.";
       introVideo.controls = true;
     }
   };
 
-  continueButton.addEventListener("click", startVideo);
+  // First-time visitors see the welcome briefly, then the intro starts automatically.
+  // Returning visitors bypass the welcome/video because enterApp stores INTRO_KEY.
+  if (shouldShowIntro) {
+    continueButton.textContent = "YOUR EXPERIENCE IS STARTING…";
+    continueButton.disabled = true;
+    window.setTimeout(() => {
+      if (!intro.hidden) startVideo();
+    }, 1900);
+  }
   if (introVideo) introVideo.addEventListener("ended", finishVideo);
-  if (videoSkip) videoSkip.addEventListener("click", finishVideo);
 
 })();
