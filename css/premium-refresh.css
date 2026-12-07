@@ -58,12 +58,12 @@ body{font-family:Inter,'DM Sans',Arial,sans-serif}
 .bp-install-help{min-height:1.5em;margin:10px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#B8C2D9)}
 
 
-/* BarberPro authentication usability — password visibility and email confirmation */
-.auth-form .bp-password-wrap{position:relative;display:flex;align-items:center;width:100%}
-.auth-form .bp-password-wrap>input{width:100%;min-width:0;padding-right:92px!important}
-.bp-password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 9px;border:1px solid #454653;border-radius:9px;background:#292A35;color:#23D5E8;font-size:12px;font-weight:800;cursor:pointer}
-.bp-password-toggle:hover{background:rgba(35,213,232,.12);border-color:#23D5E8}
-.bp-password-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Password visibility: a quiet eye icon inside the right edge of the input. */
+.auth-form .bp-password-wrap{position:relative;display:block;width:100%;min-width:0}
+.auth-form .bp-password-wrap>input{display:block;width:100%;min-width:0;padding-right:48px!important;box-sizing:border-box}
+.bp-password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted,#B8C2D9);cursor:pointer;z-index:2}
+.bp-password-toggle:hover{background:rgba(35,213,232,.10);color:#23D5E8}
+.bp-password-toggle svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .signup-disclosure{border-top:1px solid #454653}
 .signup-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 15px;border:1px solid rgba(35,213,232,.5);border-radius:13px;background:rgba(35,213,232,.09);color:#fff;font-weight:850;line-height:1.45;list-style:none;cursor:pointer}
 .signup-disclosure summary::-webkit-details-marker{display:none}
@@ -76,4 +76,4 @@ body{font-family:Inter,'DM Sans',Arial,sans-serif}
 .bp-auth-feedback strong{color:#fff}
 .bp-gmail-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:max-content;max-width:100%;padding:11px 18px;border-radius:999px;background:linear-gradient(100deg,#23D5E8,#8B65F6 62%,#FF477E);color:#191B23!important;font-size:13px;font-weight:900;text-decoration:none}
 .bp-email-tip{font-size:12px;color:#D9DCE5}
-@media(max-width:480px){.bp-password-toggle{right:6px}.auth-form .bp-password-wrap>input{padding-right:82px!important}.bp-auth-feedback{padding:13px}.signup-disclosure summary{font-size:13px}}
+@media(max-width:480px){.bp-password-toggle{right:7px}.auth-form .bp-password-wrap>input{padding-right:46px!important}.bp-auth-feedback{padding:13px}.signup-disclosure summary{font-size:13px}}
