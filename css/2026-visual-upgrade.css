@@ -106,3 +106,49 @@ tbody tr:hover{background:rgba(22,217,245,.055)!important}
  .gallery-card:hover,.dashboard-card:hover,.product-card:hover,.style-card:hover,.routine-card:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* PERFORMANCE PASS — prioritize native, responsive scrolling, especially on phones. */
+html{
+  scroll-behavior:auto!important;
+  scroll-padding-top:88px;
+  -webkit-overflow-scrolling:touch;
+}
+body{
+  background-color:#090e14!important;
+  background-image:none!important;
+  text-rendering:auto;
+}
+/* Large blurred layers and layered shadows are costly while scrolling on mobile GPUs. */
+.site-header,.main-header,.topbar{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.18)!important;
+}
+.panel,.auth-card,.booking-form-section,.booking-info,.selected-style-panel,
+.dashboard-welcome,.dashboard-account,.gallery-card,.dashboard-card,.product-card,
+.profile-detail,.stat-card,.loyalty-panel,.loyalty-rules,.community-intro,
+.community-compose,.community-reviews,.appointments-hero,.guide-stat,.style-card,
+.routine-card,.abuja-card{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+.gallery-card,.dashboard-card,.product-card,.style-card,.routine-card{
+  transition:border-color .16s ease!important;
+}
+.gallery-card:hover,.dashboard-card:hover,.product-card:hover,.style-card:hover,.routine-card:hover{
+  transform:none!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+@media(max-width:700px){
+  html{scroll-padding-top:76px}
+  body{background-image:none!important}
+  .gallery-card,.dashboard-card,.product-card,.style-card,.routine-card{
+    content-visibility:auto;
+    contain-intrinsic-size:auto 320px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
