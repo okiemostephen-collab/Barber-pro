@@ -75,3 +75,52 @@
 .bp-command .bp-ai-form button:hover{background:#55E3F0;color:#101219;}
 .bp-command .bp-ai-user{background:#23D5E8;color:#191B23;}
 .bp-command .bp-ai-chat-head>span{background:#8B65F6;color:#fff;}
+
+
+/* 2026 command-centre interaction finish */
+.bp-command{
+  color-scheme:dark;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.bp-command .bp-top{
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.bp-command .bp-section-nav{
+  scrollbar-width:thin;
+  scrollbar-color:#46506a transparent;
+}
+.bp-command .bp-section-nav a{
+  white-space:nowrap;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.bp-command .bp-stats article,.bp-command .bp-panel{
+  transition:transform .2s cubic-bezier(.2,.75,.25,1),border-color .2s ease,box-shadow .2s ease;
+}
+.bp-command .bp-stats article:hover{
+  border-color:rgba(35,213,232,.42);
+  box-shadow:0 20px 46px rgba(0,0,0,.3);
+}
+.bp-command .bp-panel-head h2{letter-spacing:-.035em}
+.bp-command :where(input,select,textarea){
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.bp-command :where(input,select,textarea):focus-visible{
+  outline:2px solid #23D5E8;
+  outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(35,213,232,.14);
+}
+.bp-command :where(button,a){-webkit-tap-highlight-color:transparent}
+.bp-command button:active{transform:scale(.985)}
+.bp-command .bp-ai-form input{min-width:0}
+.bp-command .bp-ai-form button{min-width:78px}
+.bp-command .bp-status{line-height:1.55}
+.bp-command .bp-toast{padding:14px 17px;line-height:1.55}
+.bp-command table{font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){
+  .bp-command .bp-panel:hover{border-color:rgba(35,213,232,.28)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bp-command .bp-stats article,.bp-command .bp-panel,.bp-command button{transition:none!important}
+}
