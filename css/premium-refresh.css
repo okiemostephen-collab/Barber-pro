@@ -77,3 +77,37 @@ body{font-family:Inter,'DM Sans',Arial,sans-serif}
 .bp-gmail-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:max-content;max-width:100%;padding:11px 18px;border-radius:999px;background:linear-gradient(100deg,#23D5E8,#8B65F6 62%,#FF477E);color:#191B23!important;font-size:13px;font-weight:900;text-decoration:none}
 .bp-email-tip{font-size:12px;color:#D9DCE5}
 @media(max-width:480px){.bp-password-toggle{right:7px}.auth-form .bp-password-wrap>input{padding-right:46px!important}.bp-auth-feedback{padding:13px}.signup-disclosure summary{font-size:13px}}
+
+
+/* Keep the password visibility control compact inside the password field.
+   This higher-specificity rule overrides the generic full-width auth button rule. */
+.auth-form .bp-password-wrap > .bp-password-toggle {
+  display: grid;
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 32px !important;
+  min-width: 32px;
+  max-width: 32px;
+  height: 32px;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0;
+  flex: 0 0 32px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1;
+  z-index: 2;
+}
+.auth-form .bp-password-wrap > .bp-password-toggle:hover {
+  transform: translateY(-50%);
+  background: rgba(35, 213, 232, .10);
+  box-shadow: none;
+}
+.auth-form .bp-password-wrap > .bp-password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
