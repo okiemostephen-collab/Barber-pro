@@ -1,0 +1,108 @@
+/* BARBERPRO — 2026 VISIBLE VISUAL UPGRADE
+   Dark premium system. Loaded last on customer pages.
+   Keeps existing content, navigation order, booking routes and service data. */
+:root{
+ color-scheme:dark;
+ --bg:#090e14;--surface:#111923;--surface-soft:#172330;--surface-raised:#1c2936;
+ --ink:#f3f6fa;--muted:#aebbc9;--muted-light:#8797a8;
+ --accent:#16d9f5;--accent-strong:#08b8d5;--accent-soft:rgba(22,217,245,.12);
+ --gold:#efb85b;--line:rgba(173,195,215,.16);
+ --radius:20px;--radius-large:26px;
+ --shadow:0 18px 48px rgba(0,0,0,.32);
+ --shadow-hover:0 26px 60px rgba(0,0,0,.42);
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(22,217,245,.08),transparent 32%),radial-gradient(ellipse at 100% 38%,rgba(139,53,245,.07),transparent 30%),var(--bg)!important;color:var(--ink)!important}
+h1,h2,h3,h4{color:#f7f9fc}
+p{color:var(--muted)}
+a{color:inherit}
+.site-header,.main-header,.topbar{
+ background:rgba(9,14,20,.94)!important;border-bottom:1px solid var(--line)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.25)!important;
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+}
+.brand{color:#f7f9fc!important}
+.brand-mark{background:linear-gradient(135deg,#16d9f5,#8b35f5 72%,#ff477e)!important;color:#071018!important;box-shadow:0 8px 24px rgba(22,217,245,.2)}
+.brand-accent{color:var(--accent)!important}
+.main-nav a,.bp-primary-nav a,.site-header nav a,.main-header nav a{
+ color:#c5d2df!important;border:1px solid transparent;border-radius:999px;
+ transition:background .2s ease,color .2s ease,border-color .2s ease
+}
+.main-nav a:hover,.bp-primary-nav a:hover,.site-header nav a:hover,.main-header nav a:hover,
+.main-nav a[aria-current=page],.bp-primary-nav a[aria-current=page],.site-header nav a[aria-current=page],.main-header nav a[aria-current=page]{
+ background:rgba(22,217,245,.11)!important;border-color:rgba(22,217,245,.32)!important;color:#6cecff!important
+}
+.page-container{color:var(--ink);padding-top:clamp(30px,5vw,64px);padding-bottom:clamp(52px,7vw,90px)}
+.page-heading h1,.section-heading h1,.section-heading h2,.gallery-hero h1,.product-hero h1,.loyalty-hero h1{
+ color:#f7f9fc!important;letter-spacing:-.055em
+}
+.page-heading>p:last-child,.section-heading>p:last-child{color:var(--muted)!important;line-height:1.8}
+.eyebrow,.guide-kicker{color:var(--accent)!important;letter-spacing:.18em}
+.panel,.auth-card,.booking-form-section,.booking-info,.selected-style-panel,.dashboard-welcome,.dashboard-account,
+.gallery-card,.dashboard-card,.product-card,.profile-detail,.stat-card,.loyalty-panel,.loyalty-rules,
+.community-intro,.community-compose,.community-reviews,.appointments-hero,.guide-stat,.style-card,.routine-card,.abuja-card{
+ background:linear-gradient(145deg,rgba(255,255,255,.045),transparent 55%),var(--surface)!important;
+ color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;
+ box-shadow:var(--shadow)!important
+}
+.panel h2,.auth-card h2,.booking-form-section h2,.booking-info h2,.selected-style-panel h2,
+.dashboard-welcome h2,.dashboard-account h2,.gallery-card h3,.dashboard-card h3,.product-card h3,
+.profile-detail h3,.loyalty-panel h2,.loyalty-rules h2,.community-intro h2,.community-compose h2{
+ color:#f5f8fc!important
+}
+.panel p,.auth-card p,.booking-info p,.gallery-card p,.dashboard-card p,.product-card p,
+.profile-detail p,.loyalty-panel p,.community-intro p,.community-side p{color:var(--muted)!important}
+.gallery-card,.dashboard-card,.product-card,.style-card,.routine-card{overflow:hidden;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease!important}
+.gallery-card:hover,.dashboard-card:hover,.product-card:hover,.style-card:hover,.routine-card:hover{
+ transform:translateY(-5px);border-color:rgba(22,217,245,.48)!important;box-shadow:var(--shadow-hover)!important
+}
+.gallery-card-content,.product-card-content,.style-card-body{background:transparent!important}
+.gallery-card h3,.dashboard-card h3,.product-card h3,.style-card h3,.routine-card h3{color:#f5f8fc!important}
+.style-price,.price,.service-price,.loyalty-reward{color:var(--gold)!important;font-weight:850}
+.gold-button,.primary-button,.primary-link,.choose-btn,.guide-button,.bp-gmail-link{
+ background:linear-gradient(105deg,#16d9f5,#68e8f7)!important;color:#07131a!important;
+ border:1px solid rgba(22,217,245,.65)!important;border-radius:13px!important;
+ box-shadow:0 10px 28px rgba(22,217,245,.16)!important;font-weight:850!important
+}
+.gold-button:hover,.primary-button:hover,.primary-link:hover,.choose-btn:hover,.guide-button:hover{
+ filter:brightness(1.08);box-shadow:0 14px 34px rgba(22,217,245,.25)!important
+}
+.text-link,.directory-link{color:#68e8f7!important;text-underline-offset:4px}
+input,select,textarea,.field input,.field select,.field textarea,.status-select,.admin-service-row input{
+ color:#f2f6fa!important;background:#0b131d!important;border:1px solid rgba(173,195,215,.25)!important;border-radius:12px!important
+}
+input::placeholder,textarea::placeholder{color:#8192a4!important}
+label,.field,.form-group label{color:#dce5ee!important}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--accent)!important;box-shadow:0 0 0 4px rgba(22,217,245,.14)!important;outline:none
+}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+table{color:var(--ink)!important}
+th{background:#172330!important;color:#b9c9d8!important;border-color:var(--line)!important}
+td{color:#e0e8f0!important;border-color:var(--line)!important}
+tbody tr:hover{background:rgba(22,217,245,.055)!important}
+.stat-card strong,.stat-card span{color:var(--ink)!important}
+.stat-card{border-top:2px solid var(--accent)!important}
+.bp-dashboard-secondary{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important}
+.bp-dashboard-links a{background:rgba(22,217,245,.08)!important;border:1px solid rgba(22,217,245,.24)!important;color:#80edfa!important}
+.customer-booking-status{border-left:4px solid var(--accent)!important}
+.signup-disclosure summary{color:#f4f8fc!important}
+.about-section{background:linear-gradient(140deg,#111c29,#0a111a)!important;color:var(--ink)!important}
+.about-section h2{color:#f5f8fc!important}
+.site-footer,.main-footer{background:#070c12!important;color:#aebbc9!important;border-top:1px solid var(--line)!important}
+.site-footer p,.main-footer p,.copyright{color:#aebbc9!important}
+.photo-credit,.directory-note,.bp-muted{color:#9eafbf!important}
+.guide-page{background:var(--bg)!important;color:var(--ink)!important}
+.guide-hero{background-color:#101b28!important}
+.guide-section{color:var(--ink)!important}
+.guide-section h2,.guide-section h3{color:#f5f8fc!important}
+.tip-highlight{background:rgba(22,217,245,.08)!important;border:1px solid rgba(22,217,245,.22)!important;color:#d9faff!important}
+.loyalty-progress,.loyalty-stamps{background:var(--surface-soft)!important;border-color:var(--line)!important}
+.bp-community-visual{border-radius:var(--radius-large);overflow:hidden}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #16d9f5!important;outline-offset:3px!important}
+@media(max-width:700px){
+ .site-header,.main-header{background:rgba(9,14,20,.97)!important}
+ .page-container{width:min(94%,720px);padding-top:26px}
+ .gallery-card:hover,.dashboard-card:hover,.product-card:hover,.style-card:hover,.routine-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
