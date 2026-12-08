@@ -124,3 +124,58 @@
 @media(prefers-reduced-motion:reduce){
   .bp-command .bp-stats article,.bp-command .bp-panel,.bp-command button{transition:none!important}
 }
+
+
+/* 2026 visible command-centre finish — preserves section and panel order. */
+.bp-command{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(22,217,245,.10),transparent 34%),
+    radial-gradient(ellipse at 100% 24%,rgba(139,53,245,.10),transparent 32%),
+    #080d18;
+  color:#f4f7fc;
+}
+.bp-command .bp-top{
+  background:rgba(8,15,43,.92);
+  border-bottom:1px solid rgba(22,217,245,.2);
+  box-shadow:0 12px 34px rgba(0,0,0,.25);
+}
+.bp-command .bp-section-nav a{
+  background:rgba(15,29,58,.72);
+  color:#dce8fa;
+}
+.bp-command .bp-section-nav a:hover,
+.bp-command .bp-section-nav a:focus-visible{
+  background:rgba(22,217,245,.14);
+  border-color:rgba(22,217,245,.5);
+  color:#6cecff;
+}
+.bp-command .bp-welcome{
+  background:linear-gradient(120deg,rgba(8,123,255,.2),rgba(139,53,245,.16) 58%,rgba(22,217,245,.08)),#101a2d;
+  border-color:rgba(22,217,245,.32);
+  box-shadow:0 22px 60px rgba(0,0,0,.3);
+}
+.bp-command .bp-welcome h1{color:#f7faff;letter-spacing:-.055em}
+.bp-command .bp-welcome h1 span{color:#23d5e8}
+.bp-command .bp-stats article,
+.bp-command .bp-panel{
+  background:linear-gradient(145deg,rgba(22,217,245,.065),transparent 58%),#101a2b;
+  border-color:rgba(145,177,220,.2);
+}
+.bp-command .bp-stats article strong{color:#f7fbff}
+.bp-command .bp-stats article>span,
+.bp-command .bp-kicker{color:#62e8f7}
+.bp-command .bp-panel-head h2{color:#f4f8ff}
+.bp-command input,.bp-command select,.bp-command textarea{
+  background:#0a1425;color:#f4f8ff;border:1px solid rgba(145,177,220,.3);
+}
+.bp-command input::placeholder,.bp-command textarea::placeholder{color:#91a2bb}
+.bp-command table th{background:#14233a;color:#75eafa}
+.bp-command table td{color:#dce6f4;border-color:rgba(145,177,220,.13)}
+.bp-command .bp-live{color:#68f0c2}
+.bp-command :where(button,a,input,select,textarea):focus-visible{
+  outline:3px solid #23d5e8;outline-offset:3px;
+}
+@media(max-width:700px){
+  .bp-command .bp-welcome{padding:22px;border-radius:20px}
+  .bp-command .bp-panel{border-radius:18px}
+}
