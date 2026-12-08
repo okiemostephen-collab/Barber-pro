@@ -1,0 +1,159 @@
+/* BarberPro UX/UI polish — shared page hierarchy and interaction finish.
+   Keeps the existing navigation order, content, services, prices and brand palette. */
+:root {
+  --bp-ui-bg: #0c1012;
+  --bp-ui-surface: #151b1e;
+  --bp-ui-surface-raised: #1b2427;
+  --bp-ui-border: rgba(224, 190, 131, .18);
+  --bp-ui-accent: #efb85b;
+  --bp-ui-muted: #a7b0ad;
+  --bp-ui-radius: 20px;
+  --bp-ui-shadow: 0 18px 48px rgba(0,0,0,.24);
+}
+body { background-color:var(--bp-ui-bg); }
+::selection { background:var(--bp-ui-accent); color:#111; }
+.main-header,.site-header,.topbar {
+  box-shadow:0 8px 28px rgba(0,0,0,.18);
+  border-bottom-color:var(--bp-ui-border);
+}
+.main-header nav a,.site-header nav a,.main-nav a {
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid transparent;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.main-header nav a[aria-current="page"],.site-header nav a[aria-current="page"] {
+  background:rgba(239,184,91,.13);
+  color:#ffd58e;
+  border-color:rgba(239,184,91,.32);
+}
+.page-container { padding-top:clamp(28px,4vw,54px); padding-bottom:clamp(48px,6vw,82px); }
+.page-heading,.section-heading { max-width:780px; }
+.page-heading { margin-bottom:clamp(24px,3vw,38px); }
+.page-heading h1,.gallery-hero h1,.product-hero h1,.loyalty-hero h1 {
+  text-wrap:balance;
+  letter-spacing:-.045em;
+}
+.page-heading > p:last-child,.section-heading > p:last-child {
+  max-width:66ch;
+  color:var(--bp-ui-muted);
+  line-height:1.75;
+}
+.eyebrow { letter-spacing:.16em; }
+.panel,.auth-card,.booking-form-section,.booking-info,.selected-style-panel,
+.dashboard-card,.gallery-card,.loyalty-panel,.loyalty-rules,.product-card,
+.profile-detail,.stat-card,.dashboard-account,.community-intro {
+  border:1px solid var(--bp-ui-border);
+  border-radius:var(--bp-ui-radius);
+  box-shadow:var(--bp-ui-shadow);
+}
+.panel,.auth-card,.booking-form-section,.booking-info,.dashboard-account {
+  background:linear-gradient(155deg,rgba(255,255,255,.035),transparent 55%),var(--bp-ui-surface);
+}
+.gold-button,button.gold-button,a.gold-button {
+  min-height:48px;
+  padding:12px 20px;
+  border-radius:12px;
+  font-weight:800;
+  letter-spacing:.01em;
+  box-shadow:0 8px 22px rgba(239,184,91,.12);
+}
+.gold-button:hover,button.gold-button:hover,a.gold-button:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(239,184,91,.2);
+}
+input,select,textarea {
+  border-radius:12px;
+  border-color:rgba(190,202,197,.2);
+}
+input:focus,select:focus,textarea:focus {
+  border-color:var(--bp-ui-accent)!important;
+  box-shadow:0 0 0 3px rgba(239,184,91,.14)!important;
+}
+.gallery-grid,.bp-dashboard-primary,.product-grid,.stats-grid,.profile-detail-grid {
+  align-items:stretch;
+}
+.gallery-card,.dashboard-card,.product-card {
+  overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.035),transparent 48%),var(--bp-ui-surface);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.gallery-card:hover,.dashboard-card:hover,.product-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(239,184,91,.48);
+  box-shadow:0 22px 52px rgba(0,0,0,.3);
+}
+.gallery-card img,.gallery-photo,.dashboard-card-photo,.product-photo {
+  background-color:#20282a;
+}
+.gallery-card-content,.product-card-content { padding:clamp(18px,2.2vw,25px); }
+.gallery-card-content h3,.dashboard-card h3,.product-card h3 {
+  text-wrap:balance;
+  line-height:1.3;
+}
+.gallery-card-content > p:not(.eyebrow),.dashboard-card p,.product-card p {
+  color:#b6bfbb;
+  line-height:1.7;
+}
+.selected-style-panel {
+  overflow:hidden;
+  background:linear-gradient(110deg,rgba(239,184,91,.08),transparent 62%),var(--bp-ui-surface);
+}
+.selected-style-photo { min-width:0; }
+.booking-layout { gap:clamp(18px,3vw,30px); }
+.booking-form-section form { gap:16px; }
+.booking-form-section label { display:grid; gap:8px; line-height:1.4; }
+.booking-info { border-color:rgba(239,184,91,.28); }
+.customer-booking-status { border-left:3px solid var(--bp-ui-accent); }
+.bp-dashboard-primary { gap:18px; }
+.bp-dashboard-secondary {
+  margin-top:20px;
+  padding:clamp(18px,3vw,26px);
+  border:1px solid var(--bp-ui-border);
+  border-radius:var(--bp-ui-radius);
+  background:var(--bp-ui-surface);
+}
+.bp-dashboard-links { display:flex; flex-wrap:wrap; gap:10px; }
+.bp-dashboard-links a {
+  padding:10px 14px;
+  border:1px solid var(--bp-ui-border);
+  border-radius:999px;
+  color:#f0d09a;
+  background:rgba(239,184,91,.06);
+}
+.bp-dashboard-links a:hover { background:rgba(239,184,91,.15); }
+.stat-card { border-top:2px solid var(--bp-ui-accent); }
+.profile-hero { flex-wrap:wrap; }
+.profile-avatar { flex:0 0 auto; overflow:hidden; }
+.profile-avatar img { width:100%; height:100%; object-fit:cover; }
+.community-layout { align-items:start; gap:22px; }
+.community-feed { display:grid; gap:16px; }
+.community-main,.community-side { min-width:0; }
+.community-side { display:grid; gap:18px; }
+.community-intro { background:linear-gradient(110deg,rgba(239,184,91,.09),transparent 70%),var(--bp-ui-surface); }
+table th { position:sticky; top:0; z-index:1; }
+table tbody tr:hover { background:rgba(239,184,91,.055); }
+.bp-contact { display:flex; flex-wrap:wrap; gap:10px 18px; }
+.bp-contact a { overflow-wrap:anywhere; }
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline:3px solid #f3c777;
+  outline-offset:3px;
+}
+@media (max-width:900px) {
+  .community-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:600px) {
+  .page-container { width:min(94vw,1220px); }
+  .page-heading { margin-bottom:24px; }
+  .booking-form-section,.booking-info,.auth-card { padding:clamp(17px,5vw,23px); }
+  .bp-dashboard-primary { grid-template-columns:minmax(0,1fr); }
+  .bp-dashboard-links { gap:8px; }
+  .bp-dashboard-links a { flex:1 1 auto; text-align:center; }
+  .community-side { grid-template-columns:minmax(0,1fr); }
+  .gallery-card:hover,.dashboard-card:hover,.product-card:hover { transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gallery-card,.dashboard-card,.product-card,.gold-button { transition:none!important; }
+}
