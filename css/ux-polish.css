@@ -157,3 +157,95 @@ table tbody tr:hover { background:rgba(239,184,91,.055); }
 @media(prefers-reduced-motion:reduce) {
   .gallery-card,.dashboard-card,.product-card,.gold-button { transition:none!important; }
 }
+
+
+/* BarberPro 2026 interaction finish — shared across customer-facing pages.
+   Visual refinements only: no page reordering, route changes or price changes. */
+:root{
+  --bp-ease-premium:cubic-bezier(.2,.75,.25,1);
+  --bp-ring:rgba(35,213,232,.24);
+  --bp-surface-glass:rgba(255,255,255,.045);
+}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:where(.main-header,.site-header,.topbar){
+  border-bottom:1px solid var(--bp-ui-border);
+  background-color:rgba(12,16,18,.94);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+:where(.main-header nav a,.site-header nav a,.main-nav a){
+  white-space:nowrap;
+  text-decoration:none;
+}
+:where(.main-header nav a:hover,.site-header nav a:hover,.main-nav a:hover){
+  background:rgba(239,184,91,.10);
+  border-color:rgba(239,184,91,.24);
+  color:#ffd58e;
+}
+:where(.panel,.auth-card,.booking-form-section,.booking-info,.dashboard-card,.gallery-card,.product-card,.loyalty-panel,.profile-detail,.stat-card,.community-intro){
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+:where(.gold-button,.primary-button,.primary-link,.choose-btn,.guide-button,button){
+  -webkit-tap-highlight-color:transparent;
+}
+:where(.gold-button,.primary-button,.primary-link,.choose-btn,.guide-button):active{
+  transform:translateY(0) scale(.985);
+}
+:where(input,select,textarea){
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  transition:border-color .18s var(--bp-ease-premium),box-shadow .18s var(--bp-ease-premium),background-color .18s var(--bp-ease-premium);
+}
+:where(input,select,textarea):focus-visible{
+  outline:2px solid #efb85b;
+  outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(239,184,91,.14);
+}
+:where(input,select,textarea):disabled{
+  opacity:.62;
+  cursor:not-allowed;
+}
+:where(.form-message,[role=status],[role=alert]){line-height:1.6}
+:where(.gallery-card,.dashboard-card,.product-card,.stat-card,.profile-detail){
+  min-width:0;
+  transition:transform .22s var(--bp-ease-premium),border-color .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+:where(.gallery-card,.dashboard-card,.product-card):focus-within{
+  border-color:rgba(239,184,91,.58);
+  box-shadow:0 18px 42px rgba(0,0,0,.28);
+}
+:where(.gallery-card img,.product-card img,.dashboard-card-photo,.profile-avatar img){
+  backface-visibility:hidden;
+}
+:where(.gold-button,.primary-button,.primary-link,.choose-btn,.guide-button):focus-visible{
+  outline:3px solid #f3c777;
+  outline-offset:4px;
+}
+:where(.bp-dashboard-links a,.text-link,.bp-contact a){
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+:where(.bp-dashboard-links a,.bp-contact a):hover{text-decoration:underline}
+:where(table th,table td){line-height:1.5}
+@media(max-width:700px){
+  html{scroll-padding-top:92px}
+  :where(.main-header nav,.site-header nav,.main-nav){
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    overscroll-behavior-inline:contain;
+    scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+  }
+  :where(.main-header nav a,.site-header nav a,.main-nav a){flex:0 0 auto}
+  :where(.gold-button,.primary-button,.primary-link,.choose-btn,.guide-button){max-width:100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  :where(.gallery-card,.dashboard-card,.product-card,.gold-button,.primary-button,.primary-link,.choose-btn,.guide-button){transition:none!important}
+}
