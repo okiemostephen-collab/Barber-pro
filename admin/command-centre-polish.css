@@ -61,3 +61,17 @@
 @media(prefers-reduced-motion:reduce) {
   .bp-command button { transition:none; }
 }
+
+/* Accessibility refinements from the BarberPro UI audit */
+.bp-visually-hidden{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.bp-command .bp-ai-form button{
+  background:#23D5E8;color:#191B23;border:1px solid #23D5E8;
+  font-weight:800;
+}
+.bp-command .bp-ai-form button:hover{background:#55E3F0;color:#101219;}
+.bp-command .bp-ai-user{background:#23D5E8;color:#191B23;}
+.bp-command .bp-ai-chat-head>span{background:#8B65F6;color:#fff;}
